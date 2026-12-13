@@ -378,7 +378,12 @@
 
   <script>
     const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
-    const NEXT_PAGE = "alogin-lokal.html";
+    const ALOGIN_URL = new URL("alogin-lokal.html", window.location.href).toString();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const loginUrl = urlParams.get("login_url") || "http://192.168.50.1/login";
+    const macAddr = urlParams.get("mac") || "unknown-mac";
+    const ipAddr = urlParams.get("ip") || "unknown-ip";
 
     const loginScene = document.getElementById("loginScene");
     const guestForm = document.getElementById("guestForm");
@@ -428,6 +433,29 @@
           setTimeout(resolve, 1500);
         })
       ]);
+    }
+
+    function submitMikrotikLogin(username, password, dstUrl) {
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = loginUrl;
+
+      const fields = {
+        username: username,
+        password: password,
+        dst: dstUrl
+      };
+
+      Object.keys(fields).forEach(function (key) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = fields[key];
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
     }
 
     nameInput.addEventListener("input", function () {
@@ -485,15 +513,19 @@
         sendToGoogleSheet({
           nama: nameVal,
           no_hp: normalizedHp,
-          mac: "github-pages-test",
-          ip: "browser-client"
+          mac: macAddr,
+          ip: ipAddr
         }),
         new Promise(function (resolve) {
           setTimeout(resolve, 620);
         })
       ]);
 
-      window.location.href = NEXT_PAGE;
+      const nextWithParams = new URL(ALOGIN_URL);
+      nextWithParams.searchParams.set("name", nameVal);
+      nextWithParams.searchParams.set("phone", normalizedHp);
+
+      submitMikrotikLogin("guest-wifi", "", nextWithParams.toString());
     });
   </script>
 </body>
