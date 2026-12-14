@@ -932,7 +932,7 @@
                 <img src="item-snack.png" alt="" class="peek-item peek-snack" />
               </div>
 
-              <button id="btnOptCollect" class="action-btn btn-option-1" type="button">
+              <button id="btnOptCollect" class="action-btn btn-option-1" type="button" aria-expanded="true">
                 <span class="btn-icon-box" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
                     <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
@@ -1009,7 +1009,7 @@
 
           <!-- Card Opsi 2: Smoked Orange Liquid Glass + Orange Title -->
           <div class="option-card card-skip">
-            <button id="btnOptSkip" class="action-btn btn-option-2" type="button">
+            <button id="btnOptSkip" class="action-btn btn-option-2" type="button" aria-expanded="false">
               <span class="btn-icon-box" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
@@ -1132,13 +1132,16 @@
     function collapseAllModes() {
       btnOptCollect.classList.remove("is-active");
       btnOptSkip.classList.remove("is-active");
+      btnOptCollect.setAttribute("aria-expanded", "false");
+      btnOptSkip.setAttribute("aria-expanded", "false");
       hidePanelSmooth(panelCollect);
       hidePanelSmooth(panelSkip);
       contentBlock.classList.remove("is-expanded");
       clearErrors();
     }
 
-    function setActiveMode(mode) {
+    function setActiveMode(mode, options) {
+      const shouldFocus = !(options && options.autoFocus === false);
       const isAlreadyOpen =
         (mode === "collect" && btnOptCollect.classList.contains("is-active")) ||
         (mode === "skip" && btnOptSkip.classList.contains("is-active"));
@@ -1156,19 +1159,27 @@
       if (mode === "collect") {
         btnOptCollect.classList.add("is-active");
         btnOptSkip.classList.remove("is-active");
+        btnOptCollect.setAttribute("aria-expanded", "true");
+        btnOptSkip.setAttribute("aria-expanded", "false");
         panelCollect.classList.add("show");
         panelSkip.classList.remove("show");
-        setTimeout(function () {
-          try { namaInput.focus({ preventScroll: true }); } catch (e) { namaInput.focus(); }
-        }, 180);
+        if (shouldFocus) {
+          setTimeout(function () {
+            try { namaInput.focus({ preventScroll: true }); } catch (e) { namaInput.focus(); }
+          }, 180);
+        }
       } else {
         btnOptSkip.classList.add("is-active");
         btnOptCollect.classList.remove("is-active");
+        btnOptSkip.setAttribute("aria-expanded", "true");
+        btnOptCollect.setAttribute("aria-expanded", "false");
         panelSkip.classList.add("show");
         panelCollect.classList.remove("show");
-        setTimeout(function () {
-          try { codeSkipInput.focus({ preventScroll: true }); } catch (e) { codeSkipInput.focus(); }
-        }, 140);
+        if (shouldFocus) {
+          setTimeout(function () {
+            try { codeSkipInput.focus({ preventScroll: true }); } catch (e) { codeSkipInput.focus(); }
+          }, 140);
+        }
       }
     }
 
@@ -1200,6 +1211,9 @@
       codeSkipInput.classList.add("input-error");
       errorSkip.textContent = msg;
       errorSkip.classList.add("show");
+    } else {
+      // Default terbuka di Opsi 1 saat pertama kali load, tetap bisa di-unexpand via klik tombol
+      setActiveMode("collect", { autoFocus: false });
     }
 
     function normalizePhone(rawPhone) {
