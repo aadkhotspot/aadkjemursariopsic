@@ -573,8 +573,7 @@
   <script>
     const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
     const MIKROTIK_VOUCHER_PASSWORD = ""; // Kosongkan jika user voucher di MikroTik tanpa password
-    const WA_PHONE_NUMBER = "6282302314000";
-    const WA_TUMBLR_MESSAGE = "Halo AADK Jemursari! Saya sudah terhubung Wi-Fi dan mau ikutan undian tumbler spesial hari ini!";
+    const UNDIAN_PAGE_URL = "https://saffiizone.github.io/aadkintegrate/undian.html";
     const SKIP_REDIRECT_URL = "about:blank#skip-close";
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -612,9 +611,9 @@
       voucherError.classList.add("show");
     }
 
-    function buildWhatsAppUrl(voucherCode) {
-      const text = WA_TUMBLR_MESSAGE + (voucherCode ? " (Kode Struk: " + voucherCode + ")" : "");
-      return "https://wa.me/" + WA_PHONE_NUMBER + "?text=" + encodeURIComponent(text);
+    function buildUndianUrl(voucherCode) {
+      const sep = UNDIAN_PAGE_URL.indexOf("?") === -1 ? "?" : "&";
+      return UNDIAN_PAGE_URL + sep + "code=" + encodeURIComponent(voucherCode || "");
     }
 
     function sendToGoogleSheet(payload) {
@@ -747,7 +746,7 @@
       btnTumblr.disabled = true;
       btnSkip.disabled = true;
 
-      const targetUrl = mode === "tumblr" ? buildWhatsAppUrl(rawCode) : SKIP_REDIRECT_URL;
+      const targetUrl = mode === "tumblr" ? buildUndianUrl(rawCode) : SKIP_REDIRECT_URL;
 
       await Promise.all([
         sendToGoogleSheet({
