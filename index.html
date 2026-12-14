@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -219,8 +219,8 @@
 
     .product-stage {
       position: relative;
-      width: 195px;
-      height: 195px;
+      width: 185px;
+      height: 185px;
       margin: 0 auto;
       -webkit-tap-highlight-color: transparent;
       opacity: 0;
@@ -255,89 +255,20 @@
       animation: arcadeLoopIn 4.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
     }
 
-    .layer-today {
-      left: 16%;
-      top: 43%;
-      width: 64%;
-      z-index: 1;
-      --pop-x: -18px;
-      --pop-y: -12px;
-      --pop-rot: -8deg;
-      animation-delay: 0.45s;
-    }
+    .layer-today { left: 16%; top: 43%; width: 64%; z-index: 1; --pop-x: -18px; --pop-y: -12px; --pop-rot: -8deg; animation-delay: 0.45s; }
+    .layer-special { left: 55%; top: 24%; width: 72%; z-index: 1; --pop-x: 4px; --pop-y: -22px; --pop-rot: -5deg; animation-delay: 0.53s; }
+    .layer-deal { left: 84%; top: 50%; width: 46%; z-index: 1; --pop-x: 20px; --pop-y: 8px; --pop-rot: 8deg; animation-delay: 0.61s; }
+    .layer-matcha { left: 39%; top: 52%; width: 40%; z-index: 2; --pop-x: -18px; --pop-y: 16px; --pop-rot: -8deg; animation-delay: 0.72s; }
+    .layer-kopi { left: 61%; top: 45%; width: 56%; z-index: 2; --pop-x: 18px; --pop-y: 14px; --pop-rot: 7deg; animation-delay: 0.84s; }
+    .layer-pasta { left: 34%; top: 75%; width: 50%; z-index: 3; --pop-x: -22px; --pop-y: 22px; --pop-rot: -9deg; animation-delay: 0.96s; }
+    .layer-snack { left: 68%; top: 76%; width: 51%; z-index: 3; --pop-x: 22px; --pop-y: 22px; --pop-rot: 9deg; animation-delay: 1.08s; }
 
-    .layer-special {
-      left: 55%;
-      top: 24%;
-      width: 72%;
-      z-index: 1;
-      --pop-x: 4px;
-      --pop-y: -22px;
-      --pop-rot: -5deg;
-      animation-delay: 0.53s;
-    }
-
-    .layer-deal {
-      left: 84%;
-      top: 50%;
-      width: 46%;
-      z-index: 1;
-      --pop-x: 20px;
-      --pop-y: 8px;
-      --pop-rot: 8deg;
-      animation-delay: 0.61s;
-    }
-
-    .layer-matcha {
-      left: 39%;
-      top: 52%;
-      width: 40%;
-      z-index: 2;
-      --pop-x: -18px;
-      --pop-y: 16px;
-      --pop-rot: -8deg;
-      animation-delay: 0.72s;
-    }
-
-    .layer-kopi {
-      left: 61%;
-      top: 45%;
-      width: 56%;
-      z-index: 2;
-      --pop-x: 18px;
-      --pop-y: 14px;
-      --pop-rot: 7deg;
-      animation-delay: 0.84s;
-    }
-
-    .layer-pasta {
-      left: 34%;
-      top: 75%;
-      width: 50%;
-      z-index: 3;
-      --pop-x: -22px;
-      --pop-y: 22px;
-      --pop-rot: -9deg;
-      animation-delay: 0.96s;
-    }
-
-    .layer-snack {
-      left: 68%;
-      top: 76%;
-      width: 51%;
-      z-index: 3;
-      --pop-x: 22px;
-      --pop-y: 22px;
-      --pop-rot: 9deg;
-      animation-delay: 1.08s;
-    }
-
-    .voucher-box {
+    .portal-box {
       width: 100%;
-      max-width: 370px;
-      padding: 15px 16px;
+      max-width: 380px;
+      padding: 15px 15px;
       border-radius: 20px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(16, 15, 14, 0.45) 100%);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(16, 15, 14, 0.54) 100%);
       backdrop-filter: blur(14px) saturate(140%);
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -346,112 +277,191 @@
       animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
     }
 
-    .voucher-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .voucher-input {
+    .btn-option-1 {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(12, 12, 14, 0.58);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+      padding: 12px 15px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 210, 175, 0.35);
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 6px 18px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
       text-align: center;
+    }
+
+    .btn-option-1:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(255, 100, 0, 0.42);
+    }
+
+    .btn-option-1.is-active {
+      outline: 2px solid #ffd1b3;
+      filter: brightness(1.06);
+    }
+
+    .btn-option-2 {
+      width: 100%;
+      padding: 11px 15px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .btn-option-2:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .btn-option-2.is-active {
+      background: rgba(255, 106, 0, 0.18);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .cta-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    .cta-main {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .cta-sub {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.3;
+      opacity: 0.9;
+    }
+
+    .form-panel {
+      display: none;
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      text-align: left;
+      animation: panelReveal 0.28s ease-out both;
+    }
+
+    .form-panel.show {
+      display: block;
+    }
+
+    @keyframes panelReveal {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffb380;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 9px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(12, 12, 14, 0.62);
+      color: var(--text);
+      font-size: 13.5px;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .voucher-input::placeholder {
-      font-weight: 400;
-      letter-spacing: normal;
-      text-transform: none;
-      font-size: 13.5px;
-      color: rgba(235, 228, 220, 0.58);
+    .field-input.code-field {
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-align: center;
     }
 
-    .voucher-input:focus {
+    .field-input::placeholder {
+      color: rgba(235, 228, 220, 0.5);
+      letter-spacing: normal;
+      text-transform: none;
+      font-weight: 400;
+    }
+
+    .field-input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .voucher-input.input-error {
+    .field-input.input-error {
       border-color: var(--error);
       box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.22);
     }
 
     .error-msg {
       display: none;
-      margin-top: 7px;
+      margin-top: 6px;
       font-size: 11.5px;
       font-weight: 500;
       line-height: 1.35;
       color: #ff9494;
+      text-align: center;
     }
 
     .error-msg.show {
       display: block;
     }
 
-    .btn-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 12px;
-    }
-
-    .btn-primary {
+    .btn-submit {
       width: 100%;
-      padding: 12px 18px;
+      margin-top: 8px;
+      padding: 11px 16px;
       border-radius: 50px;
       border: 1px solid rgba(255, 210, 175, 0.3);
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 6px 18px var(--accent-glow);
-      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(255, 100, 0, 0.42);
-    }
-
-    .btn-primary:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 11px 18px;
-      border-radius: 50px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--cream);
       font-size: 13px;
-      font-weight: 600;
-      line-height: 1.3;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 18px var(--accent-glow);
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.42);
-    }
-
-    .btn-secondary:active:not(:disabled) {
+    .btn-submit:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -461,7 +471,7 @@
     }
 
     .micro-note {
-      margin-top: 9px;
+      margin-top: 10px;
       font-size: 11px;
       line-height: 1.4;
       color: var(--cream);
@@ -533,25 +543,89 @@
           <img src="item-snack.png" alt="AADK Crispy Bites" class="spawn-item layer-snack" />
         </div>
 
-        <div id="voucherBox" class="voucher-box">
-          <label for="voucherInput" class="voucher-label">Masukkan Kode Wi-Fi dari Struk</label>
-          <input
-            id="voucherInput"
-            class="voucher-input"
-            type="text"
-            placeholder="Contoh : AADK99"
-            autocomplete="off"
-            autocapitalize="characters"
-            spellcheck="false"
-          />
-          <div id="voucherError" class="error-msg">Masukkan kode Wi-Fi yang tertera pada struk transaksi Anda.</div>
-
+        <div id="portalBox" class="portal-box">
           <div class="btn-stack">
-            <button id="btnTumblr" class="btn-primary" type="button">
-              Klik disini untuk dapatkan undian tumblr
+            <button id="btnOptCollect" class="btn-option-1" type="button">
+              <span class="cta-kicker">Collect Points Reward</span>
+              <span class="cta-main">&#9749; Kumpulin Point, Yuk!</span>
+              <span class="cta-sub">Lanjut Santai Internetan &amp; Nikmati AADK Kopi.</span>
             </button>
-            <button id="btnSkip" class="btn-secondary" type="button">
-              Klik disini untuk skip undian &amp; lanjut ngops
+
+            <button id="btnOptSkip" class="btn-option-2" type="button">
+              <span class="cta-kicker">Skip Points Reward</span>
+              <span class="cta-main">&#9749; Lewati Point</span>
+              <span class="cta-sub">Lanjut Santai Internetan &amp; Nikmati AADK Kopi.</span>
+            </button>
+          </div>
+
+          <!-- Opsi 1: Nama, No Telp/WhatsApp, Kode Struk -->
+          <div id="panelCollect" class="form-panel">
+            <div class="panel-title">Collect Points Reward — AADK Kopi</div>
+
+            <div class="field-group">
+              <label for="namaInput" class="field-label">Nama</label>
+              <input
+                id="namaInput"
+                class="field-input"
+                type="text"
+                placeholder="Nama lengkap / panggilan"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="waInput" class="field-label">No. Telp / WhatsApp</label>
+              <input
+                id="waInput"
+                class="field-input"
+                type="tel"
+                inputmode="tel"
+                placeholder="Contoh: 081234567890"
+                autocomplete="tel"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="codeCollectInput" class="field-label">Kode Struk</label>
+              <input
+                id="codeCollectInput"
+                class="field-input code-field"
+                type="text"
+                placeholder="Contoh : AADK99"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+              />
+            </div>
+
+            <div id="errorCollect" class="error-msg"></div>
+
+            <button id="btnSubmitCollect" class="btn-submit" type="button">
+              Simpan Point &amp; Hubungkan Wi-Fi
+            </button>
+          </div>
+
+          <!-- Opsi 2: Kode Struk Saja -->
+          <div id="panelSkip" class="form-panel">
+            <div class="panel-title">Skip Points Reward — Langsung Ngopi</div>
+
+            <div class="field-group">
+              <label for="codeSkipInput" class="field-label">Kode Struk</label>
+              <input
+                id="codeSkipInput"
+                class="field-input code-field"
+                type="text"
+                placeholder="Contoh : AADK99"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+              />
+            </div>
+
+            <div id="errorSkip" class="error-msg"></div>
+
+            <button id="btnSubmitSkip" class="btn-submit" type="button">
+              Hubungkan Wi-Fi &amp; Lanjut Ngopi
             </button>
           </div>
 
@@ -573,8 +647,7 @@
   <script>
     const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
     const MIKROTIK_VOUCHER_PASSWORD = ""; // Kosongkan jika user voucher di MikroTik tanpa password
-    const UNDIAN_PAGE_URL = "https://saffiizone.github.io/aadkintegrate/undian.html";
-    const SKIP_REDIRECT_URL = "about:blank#skip-close";
+    const AFTER_LOGIN_URL = "about:blank#skip-close";
 
     const urlParams = new URLSearchParams(window.location.search);
     const loginUrl = urlParams.get("login_url") || "http://192.168.50.1/login";
@@ -582,14 +655,49 @@
     const ipAddr = urlParams.get("ip") || "unknown-ip";
     const mikrotikError = (urlParams.get("error") || "").trim();
 
-    const voucherInput = document.getElementById("voucherInput");
-    const voucherError = document.getElementById("voucherError");
-    const btnTumblr = document.getElementById("btnTumblr");
-    const btnSkip = document.getElementById("btnSkip");
+    const btnOptCollect = document.getElementById("btnOptCollect");
+    const btnOptSkip = document.getElementById("btnOptSkip");
+    const panelCollect = document.getElementById("panelCollect");
+    const panelSkip = document.getElementById("panelSkip");
+
+    const namaInput = document.getElementById("namaInput");
+    const waInput = document.getElementById("waInput");
+    const codeCollectInput = document.getElementById("codeCollectInput");
+    const errorCollect = document.getElementById("errorCollect");
+    const btnSubmitCollect = document.getElementById("btnSubmitCollect");
+
+    const codeSkipInput = document.getElementById("codeSkipInput");
+    const errorSkip = document.getElementById("errorSkip");
+    const btnSubmitSkip = document.getElementById("btnSubmitSkip");
+
     const scene = document.getElementById("scene");
     const contentBlock = document.getElementById("contentBlock");
     const canvas = document.getElementById("dustCanvas");
     const ctx = canvas.getContext("2d");
+
+    function setActiveMode(mode) {
+      if (mode === "collect") {
+        btnOptCollect.classList.add("is-active");
+        btnOptSkip.classList.remove("is-active");
+        panelCollect.classList.add("show");
+        panelSkip.classList.remove("show");
+        setTimeout(function () { namaInput.focus(); }, 60);
+      } else {
+        btnOptSkip.classList.add("is-active");
+        btnOptCollect.classList.remove("is-active");
+        panelSkip.classList.add("show");
+        panelCollect.classList.remove("show");
+        setTimeout(function () { codeSkipInput.focus(); }, 60);
+      }
+    }
+
+    btnOptCollect.addEventListener("click", function () {
+      setActiveMode("collect");
+    });
+
+    btnOptSkip.addEventListener("click", function () {
+      setActiveMode("skip");
+    });
 
     function formatMikrotikError(err) {
       const lower = err.toLowerCase();
@@ -606,15 +714,41 @@
     }
 
     if (mikrotikError && mikrotikError.indexOf("$(") === -1) {
-      voucherInput.classList.add("input-error");
-      voucherError.textContent = formatMikrotikError(mikrotikError);
-      voucherError.classList.add("show");
+      const msg = formatMikrotikError(mikrotikError);
+      setActiveMode("skip");
+      codeSkipInput.classList.add("input-error");
+      errorSkip.textContent = msg;
+      errorSkip.classList.add("show");
     }
 
-    function buildUndianUrl(voucherCode) {
-      const sep = UNDIAN_PAGE_URL.indexOf("?") === -1 ? "?" : "&";
-      return UNDIAN_PAGE_URL + sep + "code=" + encodeURIComponent(voucherCode || "");
+    function normalizePhone(rawPhone) {
+      let digits = rawPhone.replace(/\D+/g, "");
+      if (digits.startsWith("0")) {
+        digits = "62" + digits.slice(1);
+      }
+      return digits;
     }
+
+    function showFieldError(inputEl, errEl, message) {
+      inputEl.classList.add("input-error");
+      errEl.textContent = message;
+      errEl.classList.add("show");
+      inputEl.focus();
+    }
+
+    function clearErrors() {
+      [namaInput, waInput, codeCollectInput, codeSkipInput].forEach(function (el) {
+        el.classList.remove("input-error");
+      });
+      [errorCollect, errorSkip].forEach(function (el) {
+        el.classList.remove("show");
+        el.textContent = "";
+      });
+    }
+
+    [namaInput, waInput, codeCollectInput, codeSkipInput].forEach(function (el) {
+      el.addEventListener("input", clearErrors);
+    });
 
     function sendToGoogleSheet(payload) {
       if (!GSHEET_WEBHOOK_URL || GSHEET_WEBHOOK_URL.indexOf("http") !== 0) {
@@ -724,55 +858,93 @@
       });
     }
 
-    voucherInput.addEventListener("input", function () {
-      voucherInput.classList.remove("input-error");
-      voucherError.classList.remove("show");
-    });
-
     let isSubmitting = false;
-    async function handleConnect(mode) {
-      if (isSubmitting) return;
 
-      const rawCode = voucherInput.value.trim().toUpperCase().replace(/\s+/g, "");
-      if (!rawCode || rawCode.length < 3) {
-        voucherInput.classList.add("input-error");
-        voucherError.textContent = "Masukkan kode Wi-Fi yang tertera pada struk transaksi Anda.";
-        voucherError.classList.add("show");
-        voucherInput.focus();
+    async function handleCollectSubmit() {
+      if (isSubmitting) return;
+      clearErrors();
+
+      const nama = namaInput.value.trim();
+      const phoneDigits = normalizePhone(waInput.value.trim());
+      const code = codeCollectInput.value.trim().toUpperCase().replace(/\s+/g, "");
+
+      if (!nama || nama.length < 2) {
+        showFieldError(namaInput, errorCollect, "Isi nama kamu dulu ya.");
+        return;
+      }
+      if (!phoneDigits || phoneDigits.length < 9 || phoneDigits.length > 15) {
+        showFieldError(waInput, errorCollect, "Masukkan nomor WhatsApp yang valid (9–15 digit).");
+        return;
+      }
+      if (!code || code.length < 3) {
+        showFieldError(codeCollectInput, errorCollect, "Masukkan kode struk dari transaksi kamu.");
         return;
       }
 
       isSubmitting = true;
-      btnTumblr.disabled = true;
-      btnSkip.disabled = true;
-
-      const targetUrl = mode === "tumblr" ? buildUndianUrl(rawCode) : SKIP_REDIRECT_URL;
+      btnOptCollect.disabled = true;
+      btnOptSkip.disabled = true;
+      btnSubmitCollect.disabled = true;
 
       await Promise.all([
         sendToGoogleSheet({
-          voucher: rawCode,
-          action: mode === "tumblr" ? "undian_tumblr" : "skip_ngops",
+          voucher: code,
+          nama: nama,
+          whatsapp: phoneDigits,
+          action: "collect_point_aadk_kopi",
           mac: macAddr,
           ip: ipAddr
         }),
         playDustDissolve()
       ]);
 
-      submitMikrotikLogin(rawCode, MIKROTIK_VOUCHER_PASSWORD, targetUrl);
+      submitMikrotikLogin(code, MIKROTIK_VOUCHER_PASSWORD, AFTER_LOGIN_URL);
     }
 
-    btnTumblr.addEventListener("click", function () {
-      handleConnect("tumblr");
+    async function handleSkipSubmit() {
+      if (isSubmitting) return;
+      clearErrors();
+
+      const code = codeSkipInput.value.trim().toUpperCase().replace(/\s+/g, "");
+      if (!code || code.length < 3) {
+        showFieldError(codeSkipInput, errorSkip, "Masukkan kode struk dari transaksi kamu.");
+        return;
+      }
+
+      isSubmitting = true;
+      btnOptCollect.disabled = true;
+      btnOptSkip.disabled = true;
+      btnSubmitSkip.disabled = true;
+
+      await Promise.all([
+        sendToGoogleSheet({
+          voucher: code,
+          action: "skip_point_aadk_kopi",
+          mac: macAddr,
+          ip: ipAddr
+        }),
+        playDustDissolve()
+      ]);
+
+      submitMikrotikLogin(code, MIKROTIK_VOUCHER_PASSWORD, AFTER_LOGIN_URL);
+    }
+
+    btnSubmitCollect.addEventListener("click", handleCollectSubmit);
+    btnSubmitSkip.addEventListener("click", handleSkipSubmit);
+
+    [namaInput, waInput, codeCollectInput].forEach(function (el) {
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleCollectSubmit();
+        }
+      });
     });
 
-    btnSkip.addEventListener("click", function () {
-      handleConnect("skip");
-    });
-
-    voucherInput.addEventListener("keydown", function (e) {
+    codeSkipInput.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         e.preventDefault();
-        handleConnect("tumblr");
+        handleSkipSubmit();
       }
     });
   </script>
