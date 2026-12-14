@@ -979,7 +979,7 @@ Dapatkan promo menarik dan menangkan undian Tumblr.</span>
                   class="field-input"
                   type="tel"
                   inputmode="tel"
-                  placeholder="Contoh: 081234567890"
+                  placeholder="Pastikan Nomor Whatsapp Aktif Ya Untuk Info Undian & Voucher Menarik"
                   autocomplete="tel"
                 />
               </div>
@@ -1221,8 +1221,28 @@ Dapatkan promo menarik dan menangkan undian Tumblr.</span>
       let digits = rawPhone.replace(/\D+/g, "");
       if (digits.startsWith("0")) {
         digits = "62" + digits.slice(1);
+      } else if (digits.startsWith("8")) {
+        digits = "62" + digits;
       }
       return digits;
+    }
+
+    function isValidIndonesianPhone(rawPhone) {
+      const cleaned = rawPhone.replace(/[\s\-().+]/g, "");
+      // Wajib awalan 08 / 628 / 8 dan total 10-14 digit (format lokal 08...)
+      if (!/^(08|628|8)[0-9]{8,12}$/.test(cleaned)) {
+        return false;
+      }
+      const normalized = normalizePhone(cleaned); // format 628xxxxxxxx (11-15 digit)
+      if (normalized.length < 11 || normalized.length > 15) {
+        return false;
+      }
+      // Blokir nomor asal isi angka kembar terus (misal 0800000000 / 0811111111)
+      const subscriberPart = normalized.slice(3);
+      if (/^(\d)\1+$/.test(subscriberPart)) {
+        return false;
+      }
+      return true;
     }
 
     function showFieldError(inputEl, errEl, message) {
@@ -1411,15 +1431,16 @@ Dapatkan promo menarik dan menangkan undian Tumblr.</span>
       clearErrors();
 
       const nama = namaInput.value.trim();
-      const phoneDigits = normalizePhone(waInput.value.trim());
+      const rawPhone = waInput.value.trim();
+      const phoneDigits = normalizePhone(rawPhone);
       const code = codeCollectInput.value.trim().toUpperCase().replace(/\s+/g, "");
 
       if (!nama || nama.length < 2) {
         showFieldError(namaInput, errorCollect, "Isi nama kamu dulu ya.");
         return;
       }
-      if (!phoneDigits || phoneDigits.length < 9 || phoneDigits.length > 15) {
-        showFieldError(waInput, errorCollect, "Masukkan nomor WhatsApp yang valid (9–15 digit).");
+      if (!isValidIndonesianPhone(rawPhone)) {
+        showFieldError(waInput, errorCollect, "Gunakan nomor HP Indonesia yang valid (awalan 08, 10–14 digit).");
         return;
       }
       if (!code || code.length < 3) {
