@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Undian Tumblr — AADK JEMURSARI</title>
+  <style>
+    :root {
+      --accent: #ff6a00;
+      --accent-dark: #ff5500;
+      --accent-glow: rgba(255, 106, 0, 0.38);
+      --wa-green: #25d366;
+      --wa-green-dark: #1ebe5d;
+      --text: #ffffff;
+      --cream: #f3e5d8;
+      --muted: #c8c8c8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #0c0c0e;
+      color: var(--text);
+    }
+
+    #scene {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #0c0c0e;
+      background-image: url('bg-portrait.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) and (orientation: landscape) {
+      #scene {
+        background-image: url('bg-landscape.webp');
+      }
+    }
+
+    #scene::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.85) 100%);
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 390px;
+      padding: 24px 20px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 15, 14, 0.65) 100%);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .logo img {
+      height: 82px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 106, 0, 0.2);
+      border: 1px solid rgba(255, 106, 0, 0.48);
+      color: #ffb380;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    .code-pill {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(12, 12, 14, 0.65);
+      border: 1px dashed rgba(255, 106, 0, 0.55);
+      margin-bottom: 16px;
+    }
+
+    .code-pill span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .code-pill strong {
+      font-size: 18px;
+      letter-spacing: 2px;
+      color: #ff944d;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-green-dark));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.32);
+      transition: transform 0.2s ease;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 16px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .hint strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div id="scene">
+    <div class="card">
+      <div class="logo">
+        <img src="logo.png" alt="AADK JEMURSARI" />
+      </div>
+      <div class="badge">Wi-Fi Terhubung</div>
+      <h1>Ikut Undian Tumblr!</h1>
+      <p class="subtitle">Internet kamu sudah aktif. Klik tombol di bawah untuk kirim kode struk ke WhatsApp AADK Jemursari.</p>
+
+      <div class="code-pill">
+        <span>Kode Struk Kamu</span>
+        <strong id="displayCode">-</strong>
+      </div>
+
+      <a id="waLinkBtn" class="wa-btn" href="#" target="_blank" rel="noopener">
+        Buka WhatsApp &amp; Klaim Undian
+      </a>
+
+      <button id="copyBtn" class="copy-btn" type="button">
+        Salin Link WhatsApp (Jika di iPhone Captive)
+      </button>
+
+      <p class="hint">
+        Jika tombol WhatsApp belum membuka aplikasi di dalam jendela Wi-Fi iPhone, ketuk <strong>Centang Biru (Done)</strong> di pojok kanan atas lalu buka link di <strong>Safari / Chrome</strong>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const WA_PHONE_NUMBER = "6282302314000";
+    const WA_TUMBLR_MESSAGE = "Halo AADK Jemursari! Saya sudah terhubung Wi-Fi dan mau ikutan undian tumbler spesial hari ini!";
+
+    const params = new URLSearchParams(window.location.search);
+    const code = (params.get("code") || "").trim().toUpperCase();
+
+    const displayCode = document.getElementById("displayCode");
+    const waLinkBtn = document.getElementById("waLinkBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    displayCode.textContent = code || "AADK-GUEST";
+
+    const fullMsg = WA_TUMBLR_MESSAGE + (code ? " (Kode Struk: " + code + ")" : "");
+    const waUrl = "https://wa.me/" + WA_PHONE_NUMBER + "?text=" + encodeURIComponent(fullMsg);
+
+    waLinkBtn.href = waUrl;
+
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(waUrl).then(function () {
+          copyBtn.textContent = "Link WhatsApp Tersalin!";
+        }).catch(function () {
+          copyBtn.textContent = "Salin manual: wa.me/" + WA_PHONE_NUMBER;
+        });
+      } else {
+        copyBtn.textContent = "Salin manual: wa.me/" + WA_PHONE_NUMBER;
+      }
+    });
+  </script>
+</body>
+</html>
