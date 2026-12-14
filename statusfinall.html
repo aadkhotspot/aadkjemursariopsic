@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="pragma" content="no-cache" />
+  <meta http-equiv="expires" content="-1" />
+  <title>AADK Coffee — You're Connected!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #ffffff;
+      --card-bg: #ffffff;
+      --card-border: rgba(17, 17, 19, 0.12);
+      --card-shadow: 0 18px 48px rgba(17, 17, 19, 0.08);
+      --blip-accent: #ff6a00;
+      --blip-gradient: linear-gradient(180deg, #ff7b1a 0%, #ff6a00 55%, #e85d00 100%);
+      --blip-glow: rgba(255, 106, 0, 0.32);
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --green-soft: rgba(22, 163, 74, 0.11);
+      --green-border: rgba(22, 163, 74, 0.42);
+      --text: #111113;
+      --muted: #66666e;
+      --pill-bg: #f4f4f6;
+      --pill-border: rgba(17, 17, 19, 0.16);
+      --top-btn-bg: #f4f4f6;
+      --top-btn-border: rgba(17, 17, 19, 0.14);
+    }
+
+    body.dark-mode {
+      --bg-outer: #09090b;
+      --card-bg: linear-gradient(165deg, rgba(26, 26, 29, 0.98) 0%, rgba(13, 13, 15, 0.99) 100%);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --card-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+      --blip-accent: #ff6a00;
+      --blip-gradient: linear-gradient(180deg, #ff7b1a 0%, #ff6a00 55%, #e85d00 100%);
+      --blip-glow: rgba(255, 106, 0, 0.36);
+      --green: #22c55e;
+      --green-bright: #4ade80;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-border: rgba(34, 197, 94, 0.44);
+      --text: #ffffff;
+      --muted: #b8b8c0;
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-border: rgba(255, 255, 255, 0.22);
+      --top-btn-bg: rgba(255, 255, 255, 0.08);
+      --top-btn-border: rgba(255, 255, 255, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-outer);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    @keyframes fadeScene {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes cardRise {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes itemSmooth {
+      0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes wifiPopBreathe {
+      0%, 100% {
+        transform: scale(0.94);
+        box-shadow: 0 8px 20px rgba(22, 163, 74, 0.12), inset 0 0 12px rgba(22, 163, 74, 0.08);
+      }
+      45% {
+        transform: scale(1.07);
+        box-shadow: 0 18px 38px rgba(34, 197, 94, 0.32), 0 0 0 8px rgba(34, 197, 94, 0.08), inset 0 0 20px rgba(34, 197, 94, 0.18);
+      }
+      70% {
+        transform: scale(0.98);
+      }
+    }
+
+    @keyframes wifiWaveBounce {
+      0%, 100% {
+        transform: translateY(1px) scale(0.95);
+      }
+      45% {
+        transform: translateY(-2px) scale(1.08);
+      }
+    }
+
+    @keyframes rippleExpand {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.65;
+      }
+      100% {
+        transform: scale(1.58);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sparkBurst {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--ang)) translateY(-56px) scale(0.4);
+      }
+      30% {
+        opacity: 1;
+        transform: rotate(var(--ang)) translateY(-76px) scale(1.15);
+      }
+      75% {
+        opacity: 0.7;
+        transform: rotate(var(--ang)) translateY(-94px) scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(var(--ang)) translateY(-104px) scale(0.2);
+      }
+    }
+
+    .wrap {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      animation: fadeScene 0.45s ease-out 0.02s forwards;
+    }
+
+    .status-shell {
+      position: relative;
+      width: 100%;
+      max-width: 404px;
+      min-height: 520px;
+      border-radius: 26px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      padding: 18px 20px 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      animation: cardRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+    }
+
+    .status-shell::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, var(--blip-accent), transparent);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .stagger {
+      opacity: 0;
+      animation: itemSmooth 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .s1 { animation-delay: 0.12s; }
+    .s2 { animation-delay: 0.20s; }
+    .s3 { animation-delay: 0.28s; }
+    .s4 { animation-delay: 0.36s; }
+    .s5 { animation-delay: 0.44s; }
+
+    .top-bar {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--top-btn-border);
+      background: var(--top-btn-bg);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .greeting {
+      position: relative;
+      z-index: 4;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .greeting-hi {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    .code-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .hero-zone {
+      position: relative;
+      z-index: 3;
+      margin: 14px auto 10px;
+      width: 100%;
+      height: 204px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ripple-ring {
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 1.5px solid var(--green-border);
+      pointer-events: none;
+      animation: rippleExpand 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .ripple-ring.r2 {
+      animation-delay: 1.3s;
+    }
+
+    .sparks-ring {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .spark-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 12px;
+      margin-left: -3px;
+      margin-top: -6px;
+      border-radius: 999px;
+      background: var(--green-bright);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
+      opacity: 0;
+      animation: sparkBurst 2.6s ease-out infinite;
+    }
+
+    .spark-dot.s-orange {
+      background: var(--blip-accent);
+      box-shadow: 0 0 8px rgba(255, 106, 0, 0.45);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    .spark-dot:nth-child(1)  { --ang: 0deg;   animation-delay: 0.1s; }
+    .spark-dot:nth-child(2)  { --ang: 36deg;  animation-delay: 0.45s; }
+    .spark-dot:nth-child(3)  { --ang: 72deg;  animation-delay: 0.2s; }
+    .spark-dot:nth-child(4)  { --ang: 108deg; animation-delay: 0.65s; }
+    .spark-dot:nth-child(5)  { --ang: 144deg; animation-delay: 0.3s; }
+    .spark-dot:nth-child(6)  { --ang: 180deg; animation-delay: 0.8s; }
+    .spark-dot:nth-child(7)  { --ang: 216deg; animation-delay: 0.15s; }
+    .spark-dot:nth-child(8)  { --ang: 252deg; animation-delay: 0.55s; }
+    .spark-dot:nth-child(9)  { --ang: 288deg; animation-delay: 0.35s; }
+    .spark-dot:nth-child(10) { --ang: 324deg; animation-delay: 0.75s; }
+
+    .hero-zone.is-boosted .wifi-circle {
+      animation-duration: 0.75s;
+    }
+    .hero-zone.is-boosted .spark-dot {
+      animation-duration: 0.85s;
+    }
+
+    .wifi-circle {
+      position: relative;
+      z-index: 3;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 2px solid var(--green-border);
+      background: radial-gradient(circle at 50% 42%, var(--green-soft), rgba(255, 255, 255, 0.94));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: wifiPopBreathe 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      transition: transform 0.2s ease;
+    }
+
+    body.dark-mode .wifi-circle {
+      background: radial-gradient(circle at 50% 42%, var(--green-soft), rgba(20, 20, 24, 0.94));
+    }
+
+    .wifi-svg {
+      width: 64px;
+      height: 64px;
+      color: var(--green);
+      animation: wifiWaveBounce 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+
+    .check-badge {
+      position: absolute;
+      right: 2px;
+      bottom: 4px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 3px solid var(--bg-outer);
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .connected-banner-wrap {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 2px auto 10px;
+    }
+
+    .spark {
+      color: var(--green);
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .connected-pill {
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--green-border);
+      background: var(--green-soft);
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.14);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--green);
+      text-align: center;
+    }
+
+    .welcome-sub {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .logout-wrap {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 214, 180, 0.45);
+      background: var(--blip-gradient);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: lowercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px var(--blip-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .logout-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 26px rgba(255, 106, 0, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .logout-btn:active {
+      transform: scale(0.985);
+    }
+
+    .footer-brand {
+      position: relative;
+      z-index: 4;
+      margin-top: 14px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .footer-brand svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--blip-accent);
+      flex-shrink: 0;
+    }
+
+    .footer-brand span em {
+      color: var(--blip-accent);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wrap, .status-shell, .stagger, .wifi-circle, .wifi-svg, .ripple-ring, .spark-dot {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="status-shell">
+      <div>
+        <div class="top-bar stagger s1">
+          <button type="button" class="theme-toggle" id="themeBtn" aria-label="Toggle theme">
+            <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="greeting stagger s2">
+          <span class="greeting-hi">Hi, <span id="guestName">Guest</span></span>
+          <span class="code-pill" id="wifiCode">$(username)</span>
+        </div>
+
+        <div class="hero-zone stagger s3" id="wifiHero" role="button" tabindex="0" aria-label="Wi-Fi Connected">
+          <span class="ripple-ring" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+
+          <div class="sparks-ring" aria-hidden="true">
+            <span class="spark-dot"></span>
+            <span class="spark-dot s-orange"></span>
+            <span class="spark-dot"></span>
+            <span class="spark-dot s-orange"></span>
+            <span class="spark-dot"></span>
+            <span class="spark-dot s-orange"></span>
+            <span class="spark-dot"></span>
+            <span class="spark-dot s-orange"></span>
+            <span class="spark-dot"></span>
+            <span class="spark-dot s-orange"></span>
+          </div>
+
+          <div class="wifi-circle">
+            <svg class="wifi-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h.01"/>
+              <path d="M8.5 16.429a5 5 0 0 1 7 0"/>
+              <path d="M5 12.859a10 10 0 0 1 14 0"/>
+              <path d="M2 8.82a15 15 0 0 1 20 0"/>
+            </svg>
+
+            <span class="check-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="connected-banner-wrap stagger s4">
+          <span class="spark" aria-hidden="true">✦</span>
+          <h1 class="connected-pill">You're Connected!</h1>
+          <span class="spark" aria-hidden="true">✦</span>
+        </div>
+
+        <p class="welcome-sub stagger s4">
+          Welcome to AADK Coffee!
+        </p>
+      </div>
+
+      <div class="stagger s5">
+        <div class="logout-wrap">
+          <form action="$(link-logout)" name="logout" method="get">
+            <input type="hidden" name="erase-cookie" value="on" />
+            <button type="submit" class="logout-btn">logout</button>
+          </form>
+        </div>
+
+        <div class="footer-brand">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
+          </svg>
+          <span>Internet Provided by <em>BLiP</em></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var nameParam = (params.get("name") || "").trim();
+      if (nameParam) {
+        document.getElementById("guestName").textContent = nameParam;
+      }
+
+      var codeEl = document.getElementById("wifiCode");
+      var rawCode = codeEl.textContent.trim();
+      var codeParam = (params.get("code") || "").trim();
+      if (codeParam) {
+        codeEl.textContent = codeParam;
+      } else if (rawCode.indexOf("$(") === 0) {
+        codeEl.textContent = "AADK99";
+      }
+
+      var wifiHero = document.getElementById("wifiHero");
+      var boostTimer = null;
+      wifiHero.addEventListener("click", function () {
+        wifiHero.classList.remove("is-boosted");
+        void wifiHero.offsetWidth;
+        wifiHero.classList.add("is-boosted");
+        clearTimeout(boostTimer);
+        boostTimer = setTimeout(function () {
+          wifiHero.classList.remove("is-boosted");
+        }, 900);
+      });
+
+      var themeBtn = document.getElementById("themeBtn");
+      var themeIcon = document.getElementById("themeIcon");
+      var moonSvg = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+      var sunSvg = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+
+      var savedTheme = "";
+      try { savedTheme = localStorage.getItem("aadk_status_theme") || ""; } catch (e) {}
+
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeIcon.innerHTML = sunSvg;
+      }
+
+      themeBtn.addEventListener("click", function () {
+        var isDark = document.body.classList.toggle("dark-mode");
+        themeIcon.innerHTML = isDark ? sunSvg : moonSvg;
+        try { localStorage.setItem("aadk_status_theme", isDark ? "dark" : "light"); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
