@@ -46,9 +46,9 @@
       }
 
       .peek-item,
-      .peek-pasta,
-      .peek-snack,
-      .peek-tumbler-bottom {
+      .peek-birth-pasta .peek-item,
+      .peek-birth-snack .peek-item,
+      .peek-birth-tumbler-bottom .peek-item {
         filter: none;
       }
 
@@ -185,15 +185,35 @@
       }
     }
 
-    /* Smooth balloon-like peek animation: ~50% when tucked, ~95% when popped out */
-    @keyframes balloonPeekSmooth {
-      0%, 100% {
-        opacity: 0.48;
-        transform: translate(calc(-50% + var(--peek-x) * 0.50), calc(-50% + var(--peek-y) * 0.50)) scale(0.88) scaleY(var(--flip-y, 1)) rotate(calc(var(--peek-rot) * 0.45));
+    /* Lahir sekali dari 0% (tengah tombol orange Opsi 1) setelah jeda 2 detik ke posisi 95% */
+    @keyframes peekBirthOnce {
+      0% {
+        left: 50%;
+        top: 50%;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.72) scaleY(var(--flip-y, 1)) rotate(0deg);
       }
-      50% {
+      100% {
+        left: var(--anchor-x);
+        top: var(--anchor-y);
         opacity: 1;
         transform: translate(calc(-50% + var(--peek-x)), calc(-50% + var(--peek-y))) scale(1) scaleY(var(--flip-y, 1)) rotate(var(--peek-rot));
+      }
+    }
+
+    /* Loop selamanya antara 95% (luar) <-> 30% (masuk ke arah tombol), tidak pernah balik ke 0% */
+    @keyframes peekLoop95To30 {
+      0%, 100% {
+        left: var(--anchor-x);
+        top: var(--anchor-y);
+        opacity: 1;
+        transform: translate(calc(-50% + var(--peek-x)), calc(-50% + var(--peek-y))) scale(1) scaleY(var(--flip-y, 1)) rotate(var(--peek-rot));
+      }
+      50% {
+        left: var(--anchor-x);
+        top: var(--anchor-y);
+        opacity: 0.62;
+        transform: translate(calc(-50% + var(--peek-x) * 0.30), calc(-50% + var(--peek-y) * 0.30)) scale(0.88) scaleY(var(--flip-y, 1)) rotate(calc(var(--peek-rot) * 0.45));
       }
     }
 
@@ -394,14 +414,21 @@
 
     .peek-item {
       position: absolute;
+      left: 50%;
+      top: 50%;
       z-index: 1;
       height: auto;
       object-fit: contain;
       pointer-events: none;
       user-select: none;
       filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.7));
-      opacity: 0.48;
-      animation: balloonPeekSmooth 4.6s ease-in-out infinite;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.72);
+      animation: peekBirthOnce 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(2s + var(--stagger, 0s)) 1 both;
+    }
+
+    .peek-item.is-looping {
+      animation: peekLoop95To30 3.2s ease-in-out 0s infinite;
     }
 
     /* Bottom icons (pasta & snack) sit IN FRONT OF Option 2 glass card & button */
@@ -417,67 +444,67 @@
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
     }
 
-    /* 4 FnB icons: ~95% out at peak, ~50% when tucked */
+    /* Posisi persis dari v12_2 */
     .peek-matcha {
-      left: 9%;
-      top: 0%;
+      --anchor-x: 9%;
+      --anchor-y: 0%;
       width: 64px;
       --peek-x: -18px;
       --peek-y: -30px;
       --peek-rot: -13deg;
-      animation-delay: 0s;
+      --stagger: 0s;
     }
 
     .peek-kopi {
-      left: 91%;
-      top: 0%;
+      --anchor-x: 91%;
+      --anchor-y: 0%;
       width: 66px;
       --peek-x: 18px;
       --peek-y: -31px;
       --peek-rot: 13deg;
-      animation-delay: 1.1s;
+      --stagger: 0.08s;
     }
 
     .peek-pasta {
-      left: 11%;
-      top: 100%;
+      --anchor-x: 11%;
+      --anchor-y: 100%;
       width: 62px;
       --peek-x: -18px;
       --peek-y: 29px;
       --peek-rot: -11deg;
-      animation-delay: 2.2s;
+      --stagger: 0.16s;
     }
 
     .peek-snack {
-      left: 89%;
-      top: 100%;
+      --anchor-x: 89%;
+      --anchor-y: 100%;
       width: 64px;
       --peek-x: 18px;
       --peek-y: 30px;
       --peek-rot: 11deg;
-      animation-delay: 3.3s;
+      --stagger: 0.24s;
     }
 
     .peek-tumbler-top {
-      left: 50%;
-      top: 0%;
+      --anchor-x: 50%;
+      --anchor-y: 0%;
       width: 96px;
       --peek-x: 10px;
       --peek-y: -42px;
       --peek-rot: 18deg;
       --flip-y: 1;
-      animation-delay: 1.65s;
+      --stagger: 0.32s;
     }
 
     .peek-tumbler-bottom {
-      left: 50%;
-      top: 100%;
+      --anchor-x: 50%;
+      --anchor-y: 100%;
       width: 96px;
       --peek-x: -10px;
       --peek-y: 42px;
       --peek-rot: -18deg;
       --flip-y: -1;
-      animation-delay: 2.75s;
+      --stagger: 0.40s;
     }
 
     @media (max-width: 375px) {
@@ -1390,6 +1417,14 @@
         e.preventDefault();
         handleSkipSubmit();
       }
+    });
+
+    document.querySelectorAll(".peek-item").forEach(function (el) {
+      el.addEventListener("animationend", function (e) {
+        if (e.animationName === "peekBirthOnce") {
+          el.classList.add("is-looping");
+        }
+      });
     });
   </script>
 </body>
