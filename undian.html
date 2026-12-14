@@ -8,7 +8,6 @@
     :root {
       --accent: #ff6a00;
       --accent-dark: #ff5500;
-      --accent-glow: rgba(255, 106, 0, 0.38);
       --wa-green: #25d366;
       --wa-green-dark: #1ebe5d;
       --text: #ffffff;
@@ -184,7 +183,7 @@
       </div>
       <div class="badge">Wi-Fi Terhubung</div>
       <h1>Ikut Undian Tumblr!</h1>
-      <p class="subtitle">Internet kamu sudah aktif. Klik tombol di bawah untuk kirim kode struk ke WhatsApp AADK Jemursari.</p>
+      <p class="subtitle">Mengalihkan ke WhatsApp AADK Jemursari... Jika belum terbuka otomatis, klik tombol di bawah.</p>
 
       <div class="code-pill">
         <span>Kode Struk Kamu</span>
@@ -196,11 +195,11 @@
       </a>
 
       <button id="copyBtn" class="copy-btn" type="button">
-        Salin Link WhatsApp (Jika di iPhone Captive)
+        Salin Link WhatsApp
       </button>
 
       <p class="hint">
-        Jika tombol WhatsApp belum membuka aplikasi di dalam jendela Wi-Fi iPhone, ketuk <strong>Centang Biru (Done)</strong> di pojok kanan atas lalu buka link di <strong>Safari / Chrome</strong>.
+        Di iPhone: ketuk <strong>Centang Biru (Done)</strong> di pojok kanan atas jika jendela Wi-Fi tidak langsung membuka aplikasi WhatsApp.
       </p>
     </div>
   </div>
@@ -234,6 +233,10 @@
         copyBtn.textContent = "Salin manual: wa.me/" + WA_PHONE_NUMBER;
       }
     });
+
+    setTimeout(function () {
+      window.location.href = waUrl;
+    }, 600);
   </script>
 </body>
 </html>
