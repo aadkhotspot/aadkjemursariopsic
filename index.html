@@ -2,107 +2,93 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome — AADK JEMURSARI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Welcome to AADK — AADK JEMURSARI</title>
   <style>
     :root {
       --accent: #ff6a00;
-      --accent-soft: rgba(255, 106, 0, 0.26);
+      --accent-dark: #ff5500;
+      --accent-soft: rgba(255, 106, 0, 0.28);
       --accent-glow: rgba(255, 106, 0, 0.35);
       --text: #ffffff;
       --cream: #f3e5d8;
+      --location-text: #d8d2cb;
       --muted: #c8c8c8;
-      --error: #ff5c5c;
+      --error: #ff6b6b;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     }
 
     html, body {
       width: 100%;
       min-height: 100%;
-      background-color: #0c0c0e;
-      color: var(--text);
       overflow-x: hidden;
+      overflow-y: auto;
+      background-color: #000000;
+      color: var(--text);
     }
 
-    #loginScene {
+    #scene {
       position: relative;
-      min-height: 100vh;
       width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       background-color: #0c0c0e;
       background-image: url('bg-portrait.webp');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
-      padding: 28px 18px;
-      will-change: opacity, transform, filter;
-      animation: bgSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      will-change: opacity, transform;
+      animation: bgSmoothIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @media (min-width: 768px) and (orientation: landscape) {
-      #loginScene {
+      #scene {
         background-image: url('bg-landscape.webp');
       }
     }
 
-    #loginScene::before {
+    #scene::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.62) 100%);
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.82) 100%);
       z-index: 0;
+      animation: overlayFadeIn 1.05s ease-out both;
     }
 
-    #loginScene.leaving {
+    #scene.dissolving {
       pointer-events: none;
-      animation: sceneFadeOut 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      animation: sceneFadeOut 1.05s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes overlayFadeIn {
+      0% { opacity: 0.2; }
+      100% { opacity: 1; }
     }
 
     @keyframes bgSmoothIn {
-      0% {
-        opacity: 0;
-        filter: blur(12px);
-        transform: scale(1.04);
-      }
-      100% {
-        opacity: 1;
-        filter: blur(0);
-        transform: scale(1);
-      }
+      0% { opacity: 0; transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
-    @keyframes cardSmoothIn {
-      0% {
-        opacity: 0;
-        filter: blur(10px);
-        transform: translateY(18px);
-      }
-      100% {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0);
-      }
+    @keyframes elementSmoothIn {
+      0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     @keyframes sceneFadeOut {
-      0% {
-        opacity: 1;
-        filter: blur(0px);
-        transform: scale(1);
-      }
-      100% {
-        opacity: 0;
-        filter: blur(8px);
-        transform: scale(1.02);
-      }
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.03); }
     }
 
     @keyframes logoPulse {
@@ -117,195 +103,374 @@
       }
     }
 
-    .glass-card {
+    @keyframes arcadeLoopIn {
+      0% {
+        opacity: 0;
+        transform: translate(calc(var(--tx, -50%) + var(--pop-x, 0px)), calc(var(--ty, -50%) + var(--pop-y, 20px))) scale(0.42) rotate(var(--pop-rot, -6deg));
+      }
+      9% {
+        opacity: 1;
+        transform: translate(var(--tx, -50%), calc(var(--ty, -50%) - 4px)) scale(1.06) rotate(0deg);
+      }
+      14%, 84% {
+        opacity: 1;
+        transform: translate(var(--tx, -50%), var(--ty, -50%)) scale(1) rotate(0deg);
+      }
+      94%, 100% {
+        opacity: 0;
+        transform: translate(calc(var(--tx, -50%) + var(--pop-x, 0px)), calc(var(--ty, -50%) + var(--pop-y, 20px))) scale(0.65) rotate(var(--pop-rot, -6deg));
+      }
+    }
+
+    .content {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 430px;
-      border-radius: 26px;
-      padding: 26px 24px 24px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 85% 32% at 50% 0%, rgba(255, 106, 0, 0.14), transparent 72%),
-        radial-gradient(ellipse 85% 32% at 50% 100%, rgba(255, 106, 0, 0.14), transparent 72%),
-        linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(16, 15, 14, 0.24) 50%, rgba(255, 255, 255, 0.05) 100%);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.48),
-        inset 0 1px 1px rgba(255, 255, 255, 0.34),
-        inset 0 -1px 1px rgba(255, 106, 0, 0.22);
-      animation: cardSmoothIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-    }
-
-    .glass-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 26px;
-      pointer-events: none;
-      background:
-        linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 60%),
-        radial-gradient(circle at 85% 95%, rgba(255, 106, 0, 0.12), transparent 40%);
-    }
-
-    .card-inner {
-      position: relative;
-      z-index: 1;
-    }
-
-    .logo-wrap {
+      max-width: 440px;
+      min-height: calc(100vh - 26px);
+      min-height: calc(100dvh - 26px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       text-align: center;
-      margin-bottom: 14px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
     }
 
-    .logo-wrap img {
+    .top-brand {
+      width: 100%;
+      opacity: 0;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .brand-logo {
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .brand-logo img {
       width: auto;
-      max-width: 230px;
-      height: 140px;
+      max-width: 220px;
+      height: 118px;
       object-fit: contain;
       display: inline-block;
+      transform: translate3d(0, 0, 0);
       will-change: opacity, filter;
       animation: logoPulse 2.6s ease-in-out infinite;
     }
 
-    .access-pill-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .access-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 16px;
-      border-radius: 999px;
+    .tagline {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: var(--cream);
-      background: rgba(255, 106, 0, 0.12);
-      border: 1px solid rgba(255, 106, 0, 0.65);
-      box-shadow: 0 0 12px rgba(255, 106, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      margin-bottom: 8px;
     }
 
-    .welcome-title {
+    .divider {
+      width: 160px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto;
+    }
+
+    .center-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: auto 0;
+      padding: 4px 0;
+    }
+
+    .middle-status {
+      width: 100%;
+      opacity: 0;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+    }
+
+    .welcome-heading {
       font-size: 26px;
       font-weight: 800;
       color: var(--text);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
-      margin-bottom: 6px;
-      letter-spacing: -0.2px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
+      margin-bottom: 4px;
     }
 
-    .welcome-sub {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--cream);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
-      margin-bottom: 20px;
-    }
-
-    .field-group {
-      margin-bottom: 16px;
-    }
-
-    .field-label {
-      display: block;
+    .vibe-line {
       font-size: 13px;
+      font-weight: 500;
+      color: var(--cream);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .location-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--location-text);
+    }
+
+    .product-stage {
+      position: relative;
+      width: 205px;
+      height: 205px;
+      margin: 0 auto;
+      -webkit-tap-highlight-color: transparent;
+      opacity: 0;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+    }
+
+    .product-stage::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 14px;
+      background: radial-gradient(ellipse, rgba(0, 0, 0, 0.68) 0%, transparent 75%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .spawn-item {
+      position: absolute;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.68));
+      opacity: 0;
+      --tx: -50%;
+      --ty: -50%;
+      transform: translate(var(--tx), var(--ty));
+      will-change: transform, opacity;
+      animation: arcadeLoopIn 4.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+
+    .layer-today {
+      left: 16%;
+      top: 43%;
+      width: 64%;
+      z-index: 1;
+      --pop-x: -18px;
+      --pop-y: -12px;
+      --pop-rot: -8deg;
+      animation-delay: 0.45s;
+    }
+
+    .layer-special {
+      left: 55%;
+      top: 24%;
+      width: 72%;
+      z-index: 1;
+      --pop-x: 4px;
+      --pop-y: -22px;
+      --pop-rot: -5deg;
+      animation-delay: 0.53s;
+    }
+
+    .layer-deal {
+      left: 84%;
+      top: 50%;
+      width: 46%;
+      z-index: 1;
+      --pop-x: 20px;
+      --pop-y: 8px;
+      --pop-rot: 8deg;
+      animation-delay: 0.61s;
+    }
+
+    .layer-matcha {
+      left: 39%;
+      top: 52%;
+      width: 40%;
+      z-index: 2;
+      --pop-x: -18px;
+      --pop-y: 16px;
+      --pop-rot: -8deg;
+      animation-delay: 0.72s;
+    }
+
+    .layer-kopi {
+      left: 61%;
+      top: 45%;
+      width: 56%;
+      z-index: 2;
+      --pop-x: 18px;
+      --pop-y: 14px;
+      --pop-rot: 7deg;
+      animation-delay: 0.84s;
+    }
+
+    .layer-pasta {
+      left: 34%;
+      top: 75%;
+      width: 50%;
+      z-index: 3;
+      --pop-x: -22px;
+      --pop-y: 22px;
+      --pop-rot: -9deg;
+      animation-delay: 0.96s;
+    }
+
+    .layer-snack {
+      left: 68%;
+      top: 76%;
+      width: 51%;
+      z-index: 3;
+      --pop-x: 22px;
+      --pop-y: 22px;
+      --pop-rot: 9deg;
+      animation-delay: 1.08s;
+    }
+
+    .wa-box {
+      width: 100%;
+      max-width: 360px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(16, 15, 14, 0.42) 100%);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+    }
+
+    .wa-label {
+      display: block;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
-    .glass-input {
+    .wa-input {
       width: 100%;
-      padding: 13px 15px;
+      padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(14, 13, 12, 0.36);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(12, 12, 14, 0.55);
       color: var(--text);
-      font-size: 14.5px;
+      font-size: 14px;
+      text-align: center;
       outline: none;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .glass-input::placeholder {
-      color: rgba(235, 228, 220, 0.62);
+    .wa-input::placeholder {
+      color: rgba(235, 228, 220, 0.58);
     }
 
-    .glass-input:focus {
+    .wa-input:focus {
       border-color: var(--accent);
-      background: rgba(16, 15, 14, 0.55);
-      box-shadow: 0 0 0 3px var(--accent-soft), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .glass-input.input-error {
+    .wa-input.input-error {
       border-color: var(--error);
-      box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.22);
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.22);
     }
 
     .error-msg {
       display: none;
       margin-top: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      color: #ff8585;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+      color: #ff9494;
     }
 
     .error-msg.show {
       display: block;
     }
 
-    .done-btn {
+    .connect-btn {
       width: 100%;
-      margin-top: 8px;
-      padding: 14px 24px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #ff7b1a 0%, #ff6a00 55%, #e85d00 100%);
-      box-shadow:
-        0 6px 22px var(--accent-glow),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      color: #0c0c0e;
-      font-size: 15.5px;
-      font-weight: 800;
+      margin-top: 10px;
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 210, 175, 0.25);
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 6px 18px var(--accent-glow);
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .done-btn:hover:not(:disabled) {
-      box-shadow:
-        0 8px 26px rgba(255, 106, 0, 0.48),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    .connect-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(255, 100, 0, 0.42);
     }
 
-    .done-btn:active:not(:disabled) {
+    .connect-btn:active:not(:disabled) {
       transform: scale(0.98);
     }
 
-    .done-btn:disabled {
-      opacity: 0.72;
+    .connect-btn:disabled {
+      opacity: 0.7;
       cursor: not-allowed;
     }
 
+    .micro-note {
+      margin-top: 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--cream);
+    }
+
+    .expired-box {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 106, 0, 0.14) 0%, rgba(16, 15, 14, 0.65) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 106, 0, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .expired-box.show {
+      display: block;
+    }
+
+    .expired-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffb380;
+      margin-bottom: 6px;
+    }
+
+    .expired-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--cream);
+    }
+
     .footer-brand {
-      margin-top: 20px;
+      padding-top: 8px;
+      padding-bottom: 4px;
       font-size: 12px;
+      color: var(--muted);
+      text-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      color: var(--muted);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
     }
 
     .footer-brand svg {
@@ -320,85 +485,114 @@
       font-style: normal;
       font-weight: 600;
     }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
   </style>
 </head>
 <body>
-  <div id="loginScene">
-    <div class="glass-card" id="cardBlock">
-      <div class="card-inner">
-        <div class="logo-wrap">
+  <div id="scene">
+    <div class="content" id="contentBlock">
+      <div class="top-brand">
+        <div class="brand-logo">
           <img src="logo.png" alt="AADK JEMURSARI" />
         </div>
+        <div class="tagline">COFFEE &bull; CONNECT &bull; REPEAT</div>
+        <div class="divider"></div>
+      </div>
 
-        <div class="access-pill-wrap">
-          <span class="access-pill">FREE WIFI ACCESS</span>
+      <div class="center-group">
+        <div class="middle-status">
+          <h1 class="welcome-heading">Welcome to AADK!</h1>
+          <p class="vibe-line">"Enjoy Your Internet and Coffee in Good Vibes"</p>
+          <div class="location-label">AADK JEMURSARI</div>
         </div>
 
-        <h1 class="welcome-title">Welcome!</h1>
-        <p class="welcome-sub">Enter your name and active phone number to get online.</p>
+        <div id="promoStage" class="product-stage" aria-label="Today's Special Offers">
+          <img src="deal-today.png" alt="Today's" class="spawn-item layer-today" />
+          <img src="deal-special.png" alt="Special" class="spawn-item layer-special" />
+          <img src="deal-word.png" alt="Offers" class="spawn-item layer-deal" />
+          <img src="item-matcha.png" alt="Iced Matcha" class="spawn-item layer-matcha" />
+          <img src="item-kopi.png" alt="Iced Coffee" class="spawn-item layer-kopi" />
+          <img src="item-pasta.png" alt="AADK Pasta" class="spawn-item layer-pasta" />
+          <img src="item-snack.png" alt="AADK Crispy Bites" class="spawn-item layer-snack" />
+        </div>
 
-        <form id="guestForm" novalidate>
-          <div class="field-group">
-            <label class="field-label" for="guestNameInput">Your Name</label>
-            <input
-              id="guestNameInput"
-              class="glass-input"
-              type="text"
-              placeholder="Contoh : Gibran"
-              autocomplete="name"
-            />
-            <div id="nameError" class="error-msg">Please enter your name.</div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="guestPhoneInput">Phone / WhatsApp Number</label>
-            <input
-              id="guestPhoneInput"
-              class="glass-input"
-              type="tel"
-              inputmode="tel"
-              placeholder="Contoh : 081234567890"
-              autocomplete="tel"
-            />
-            <div id="phoneError" class="error-msg">Please enter a valid phone number</div>
-          </div>
-
-          <button id="doneBtn" class="done-btn" type="submit">Done</button>
+        <form id="waForm" class="wa-box" novalidate>
+          <label for="waPhoneInput" class="wa-label">Masukan Nomor Whatsaap</label>
+          <input
+            id="waPhoneInput"
+            class="wa-input"
+            type="tel"
+            inputmode="tel"
+            placeholder="Contoh : 081234567890"
+            autocomplete="tel"
+          />
+          <div id="phoneError" class="error-msg">Masukkan nomor WhatsApp aktif yang valid (10–14 digit).</div>
+          <button id="connectBtn" class="connect-btn" type="submit">Connect</button>
+          <p class="micro-note">Klik Connect untuk terhubung ke WiFi dan dapatkan undian mercendise</p>
         </form>
 
-        <div class="footer-brand">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
-          </svg>
-          <span>Internet Provided by <em>BLiP</em></span>
+        <div id="expiredBox" class="expired-box" role="alert">
+          <div class="expired-title">QR Code Struk Tidak Berlaku</div>
+          <p class="expired-desc">QR Code struk sudah kedaluwarsa, silakan gunakan struk transaksi hari ini.</p>
         </div>
+      </div>
+
+      <div class="footer-brand">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
+        </svg>
+        <span>Internet Provided by <em>BLiP</em></span>
       </div>
     </div>
   </div>
 
+  <canvas id="dustCanvas"></canvas>
+
   <script>
     const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
-    const ALOGIN_URL = new URL("alogin-lokal.html", window.location.href).toString();
+    const MIKROTIK_USERNAME = "guest-wifi";
+    const MIKROTIK_PASSWORD = ""; // Kosongkan jika user guest-wifi di MikroTik tanpa password
+    const WA_PHONE_NUMBER = "6282302314000"; // Ganti ke nomor WA AADK / WA Business
+    const WA_DEFAULT_MESSAGE = "Halo AADK, saya sudah terhubung WiFi dan mau ikut undian merchandise serta cek promo spesial hari ini!";
 
     const urlParams = new URLSearchParams(window.location.search);
     const loginUrl = urlParams.get("login_url") || "http://192.168.50.1/login";
     const macAddr = urlParams.get("mac") || "unknown-mac";
     const ipAddr = urlParams.get("ip") || "unknown-ip";
+    const receiptDayParam = (urlParams.get("day") || "").trim();
 
-    const loginScene = document.getElementById("loginScene");
-    const guestForm = document.getElementById("guestForm");
-    const nameInput = document.getElementById("guestNameInput");
-    const phoneInput = document.getElementById("guestPhoneInput");
-    const nameError = document.getElementById("nameError");
+    function getTodayYYYYMMDD() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return "" + y + m + d;
+    }
+
+    const todayCode = getTodayYYYYMMDD();
+    const isReceiptValid = receiptDayParam === todayCode;
+
+    const waForm = document.getElementById("waForm");
+    const expiredBox = document.getElementById("expiredBox");
+    const waPhoneInput = document.getElementById("waPhoneInput");
     const phoneError = document.getElementById("phoneError");
-    const doneBtn = document.getElementById("doneBtn");
+    const connectBtn = document.getElementById("connectBtn");
+    const scene = document.getElementById("scene");
+    const contentBlock = document.getElementById("contentBlock");
+    const canvas = document.getElementById("dustCanvas");
+    const ctx = canvas.getContext("2d");
 
-    function capitalizeWords(str) {
-      return str
-        .replace(/\s+/g, " ")
-        .replace(/(^|\s|[-'])([a-zA-Z\u00C0-\u024F])/g, function (match, sep, ch) {
-          return sep + ch.toUpperCase();
-        });
+    if (!isReceiptValid) {
+      waForm.style.display = "none";
+      expiredBox.classList.add("show");
     }
 
     function normalizePhone(raw) {
@@ -417,11 +611,15 @@
       return /^(08|628|8)[0-9]{7,12}$/.test(cleaned);
     }
 
+    function buildWhatsAppUrl(customerPhone) {
+      const text = WA_DEFAULT_MESSAGE + (customerPhone ? " (WA: " + customerPhone + ")" : "");
+      return "https://wa.me/" + WA_PHONE_NUMBER + "?text=" + encodeURIComponent(text);
+    }
+
     function sendToGoogleSheet(payload) {
       if (!GSHEET_WEBHOOK_URL || GSHEET_WEBHOOK_URL.indexOf("http") !== 0) {
         return Promise.resolve();
       }
-
       return Promise.race([
         fetch(GSHEET_WEBHOOK_URL, {
           method: "POST",
@@ -458,74 +656,108 @@
       form.submit();
     }
 
-    nameInput.addEventListener("input", function () {
-      const cursorPos = nameInput.selectionStart;
-      const beforeLen = nameInput.value.length;
-      const formatted = capitalizeWords(nameInput.value);
-      if (formatted !== nameInput.value) {
-        nameInput.value = formatted;
-        const diff = nameInput.value.length - beforeLen;
-        if (typeof cursorPos === "number") {
-          nameInput.setSelectionRange(Math.max(0, cursorPos + diff), Math.max(0, cursorPos + diff));
-        }
-      }
-      nameInput.classList.remove("input-error");
-      nameError.classList.remove("show");
-    });
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
 
-    phoneInput.addEventListener("input", function () {
-      phoneInput.classList.remove("input-error");
+    function playDustDissolve() {
+      const rect = contentBlock.getBoundingClientRect();
+      const particles = [];
+      const colors = ["#ff6a00", "#ff944d", "#ffffff", "#ffd1b3"];
+
+      for (let i = 0; i < 140; i++) {
+        const px = rect.left + Math.random() * rect.width;
+        const py = rect.top + Math.random() * rect.height;
+        const angle = (Math.random() - 0.5) * Math.PI * 1.4 - Math.PI / 2;
+        const speed = 0.8 + Math.random() * 3.2;
+
+        particles.push({
+          x: px,
+          y: py,
+          vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 1.5,
+          vy: Math.sin(angle) * speed - Math.random() * 1.2,
+          size: 1.5 + Math.random() * 3,
+          alpha: 0.95,
+          decay: 0.014 + Math.random() * 0.014,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      scene.classList.add("dissolving");
+
+      return new Promise(function (resolve) {
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (p.alpha <= 0) continue;
+            alive = true;
+
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.99;
+            p.alpha -= p.decay;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          if (alive) {
+            requestAnimationFrame(animate);
+          } else {
+            resolve();
+          }
+        }
+        requestAnimationFrame(animate);
+      });
+    }
+
+    waPhoneInput.addEventListener("input", function () {
+      waPhoneInput.classList.remove("input-error");
       phoneError.classList.remove("show");
     });
 
-    guestForm.addEventListener("submit", async function (e) {
+    let isSubmitting = false;
+    waForm.addEventListener("submit", async function (e) {
       e.preventDefault();
+      if (!isReceiptValid || isSubmitting) return;
 
-      const nameVal = capitalizeWords(nameInput.value.trim());
-      nameInput.value = nameVal;
-
-      const phoneVal = phoneInput.value.trim();
-      let valid = true;
-
-      if (!nameVal) {
-        nameInput.classList.add("input-error");
-        nameError.classList.add("show");
-        valid = false;
-      }
-
-      if (!isValidPhone(phoneVal)) {
-        phoneInput.classList.add("input-error");
+      const rawPhone = waPhoneInput.value.trim();
+      if (!isValidPhone(rawPhone)) {
+        waPhoneInput.classList.add("input-error");
         phoneError.classList.add("show");
-        valid = false;
+        return;
       }
 
-      if (!valid) return;
+      isSubmitting = true;
+      connectBtn.disabled = true;
 
-      const normalizedHp = normalizePhone(phoneVal);
-
-      sessionStorage.setItem("guestName", nameVal);
-      sessionStorage.setItem("guestPhone", normalizedHp);
-
-      doneBtn.disabled = true;
-      loginScene.classList.add("leaving");
+      const normalizedHp = normalizePhone(rawPhone);
+      const waTargetUrl = buildWhatsAppUrl(normalizedHp);
 
       await Promise.all([
         sendToGoogleSheet({
-          nama: nameVal,
           no_hp: normalizedHp,
           mac: macAddr,
-          ip: ipAddr
+          ip: ipAddr,
+          day: receiptDayParam
         }),
-        new Promise(function (resolve) {
-          setTimeout(resolve, 620);
-        })
+        playDustDissolve()
       ]);
 
-      const nextWithParams = new URL(ALOGIN_URL);
-      nextWithParams.searchParams.set("name", nameVal);
-      nextWithParams.searchParams.set("phone", normalizedHp);
-
-      submitMikrotikLogin("guest-wifi", "", nextWithParams.toString());
+      submitMikrotikLogin(MIKROTIK_USERNAME, MIKROTIK_PASSWORD, waTargetUrl);
     });
   </script>
 </body>
