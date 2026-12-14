@@ -4,16 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Welcome to AADK — AADK JEMURSARI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --accent: #ff6a00;
-      --accent-dark: #ff5500;
-      --accent-soft: rgba(255, 106, 0, 0.28);
-      --accent-glow: rgba(255, 106, 0, 0.35);
+      --accent: #ff7a00;
+      --accent-mid: #ff5e00;
+      --accent-dark: #d94300;
+      --accent-soft: rgba(255, 122, 0, 0.24);
+      --accent-glow: rgba(255, 106, 0, 0.34);
       --text: #ffffff;
-      --cream: #f3e5d8;
-      --location-text: #d8d2cb;
-      --muted: #c8c8c8;
+      --cream: #f4ebe2;
+      --location-text: #dfd5cb;
+      --muted: #b8afa6;
       --error: #ff6b6b;
     }
 
@@ -21,7 +25,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     html, body {
@@ -29,8 +33,9 @@
       min-height: 100%;
       overflow-x: hidden;
       overflow-y: auto;
-      background-color: #000000;
+      background-color: #090807;
       color: var(--text);
+      -webkit-font-smoothing: antialiased;
     }
 
     #scene {
@@ -39,21 +44,80 @@
       min-height: 100vh;
       min-height: 100dvh;
       background-color: #0c0c0e;
-      background-image: url('bg-portrait.webp');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      overflow: hidden;
       display: flex;
       align-items: stretch;
       justify-content: center;
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 20px calc(16px + env(safe-area-inset-bottom, 0px));
-      will-change: opacity, transform;
-      animation: bgSmoothIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      animation: overlayFadeIn 1.0s ease-out both;
     }
 
-    @media (min-width: 768px) and (orientation: landscape) {
-      #scene {
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('bg-portrait.webp');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @media (orientation: landscape) and (min-width: 600px) {
+      .bg-layer {
         background-image: url('bg-landscape.webp');
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 620px) {
+      #scene {
+        padding: calc(8px + env(safe-area-inset-top, 0px)) 20px calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .content {
+        min-height: auto;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+
+      .brand-logo img,
+      .content.is-expanded .brand-logo img {
+        height: 68px;
+      }
+
+      .center-group,
+      .content.is-expanded .center-group {
+        gap: 10px;
+        margin: 4px auto;
+        padding: 2px 0;
+      }
+
+      .welcome-heading,
+      .content.is-expanded .welcome-heading {
+        font-size: 22px;
+      }
+
+      .vibe-line {
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      .cards-stack,
+      .content.is-expanded .cards-stack {
+        gap: 28px;
+        margin-top: 22px;
+      }
+    }
+
+    @media (min-width: 900px) and (orientation: landscape) {
+      .content {
+        max-width: 500px;
+      }
+
+      .center-group {
+        max-width: 430px;
       }
     }
 
@@ -61,8 +125,9 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.82) 100%);
-      z-index: 0;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.40) 100%);
+      z-index: 1;
+      pointer-events: none;
       animation: overlayFadeIn 1.05s ease-out both;
     }
 
@@ -74,11 +139,6 @@
     @keyframes overlayFadeIn {
       0% { opacity: 0.2; }
       100% { opacity: 1; }
-    }
-
-    @keyframes bgSmoothIn {
-      0% { opacity: 0; transform: scale(1.05); }
-      100% { opacity: 1; transform: scale(1); }
     }
 
     @keyframes elementSmoothIn {
@@ -93,55 +153,58 @@
 
     @keyframes logoPulse {
       0%, 100% {
-        opacity: 0.78;
-        filter: drop-shadow(0 0 4px rgba(255, 245, 230, 0.25));
+        opacity: 0.84;
+        filter: drop-shadow(0 0 4px rgba(255, 245, 230, 0.24));
       }
       50% {
         opacity: 1;
-        filter: drop-shadow(0 0 12px rgba(255, 245, 230, 0.85))
-                drop-shadow(0 0 22px rgba(255, 220, 185, 0.45));
+        filter: drop-shadow(0 0 12px rgba(255, 245, 230, 0.82))
+                drop-shadow(0 0 22px rgba(255, 195, 145, 0.42));
       }
     }
 
-    @keyframes arcadeLoopIn {
-      0% {
-        opacity: 0;
-        transform: translate(calc(var(--tx, -50%) + var(--pop-x, 0px)), calc(var(--ty, -50%) + var(--pop-y, 20px))) scale(0.42) rotate(var(--pop-rot, -6deg));
+    /* Smooth balloon-like peek animation: ~50% when tucked, ~95% when popped out */
+    @keyframes balloonPeekSmooth {
+      0%, 100% {
+        opacity: 0.48;
+        transform: translate(calc(-50% + var(--peek-x) * 0.50), calc(-50% + var(--peek-y) * 0.50)) scale(0.88) scaleY(var(--flip-y, 1)) rotate(calc(var(--peek-rot) * 0.45));
       }
-      9% {
+      50% {
         opacity: 1;
-        transform: translate(var(--tx, -50%), calc(var(--ty, -50%) - 4px)) scale(1.06) rotate(0deg);
+        transform: translate(calc(-50% + var(--peek-x)), calc(-50% + var(--peek-y))) scale(1) scaleY(var(--flip-y, 1)) rotate(var(--peek-rot));
       }
-      14%, 84% {
-        opacity: 1;
-        transform: translate(var(--tx, -50%), var(--ty, -50%)) scale(1) rotate(0deg);
-      }
-      94%, 100% {
-        opacity: 0;
-        transform: translate(calc(var(--tx, -50%) + var(--pop-x, 0px)), calc(var(--ty, -50%) + var(--pop-y, 20px))) scale(0.65) rotate(var(--pop-rot, -6deg));
-      }
+    }
+
+    @keyframes glassShimmer {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      38%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
     }
 
     .content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       max-width: 440px;
-      min-height: calc(100vh - 26px);
-      min-height: calc(100dvh - 26px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      min-height: calc(100vh - 28px);
+      min-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       text-align: center;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
     }
 
     .top-brand {
       width: 100%;
       opacity: 0;
-      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
     }
 
     .brand-logo {
@@ -151,26 +214,28 @@
 
     .brand-logo img {
       width: auto;
-      max-width: 220px;
-      height: 112px;
+      max-width: 210px;
+      height: 104px;
       object-fit: contain;
       display: inline-block;
       transform: translate3d(0, 0, 0);
       will-change: opacity, filter;
       animation: logoPulse 2.6s ease-in-out infinite;
+      transition: height 0.28s ease;
     }
 
     .tagline {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--text);
+      color: rgba(255, 255, 255, 0.92);
       margin-bottom: 8px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
     }
 
     .divider {
-      width: 160px;
+      width: 150px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--accent), transparent);
       margin: 0 auto;
@@ -178,208 +243,466 @@
 
     .center-group {
       width: 100%;
+      max-width: 392px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 16px;
       margin: auto 0;
-      padding: 4px 0;
+      padding: 6px 0;
+      transition: gap 0.28s ease;
     }
 
     .middle-status {
       width: 100%;
       opacity: 0;
-      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
     }
 
     .welcome-heading {
-      font-size: 25px;
+      font-size: 27px;
       font-weight: 800;
+      letter-spacing: -0.5px;
       color: var(--text);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
-      margin-bottom: 4px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92);
+      margin-bottom: 5px;
+      transition: font-size 0.28s ease;
     }
 
     .vibe-line {
       font-size: 13px;
       font-weight: 500;
       color: var(--cream);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
-      line-height: 1.4;
-      margin-bottom: 4px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+      line-height: 1.45;
+      margin-bottom: 8px;
     }
 
-    .location-label {
-      font-size: 11px;
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(18, 14, 12, 0.56);
+      border: 1px solid rgba(255, 138, 43, 0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 2.2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: var(--location-text);
+      color: #ffbe8a;
     }
 
-    .product-stage {
-      position: relative;
-      width: 185px;
-      height: 185px;
-      margin: 0 auto;
-      -webkit-tap-highlight-color: transparent;
+    .location-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .content.is-expanded .brand-logo img {
+      height: 74px;
+    }
+    .content.is-expanded .center-group {
+      gap: 12px;
+    }
+    .content.is-expanded .welcome-heading {
+      font-size: 23px;
+    }
+
+    /* Separate liquid-glass cards stack (pushed down from AADK JEMURSARI) */
+    .cards-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      margin-top: 42px;
       opacity: 0;
-      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
+      transition: margin-top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .product-stage::after {
-      content: '';
+    .content.is-expanded .cards-stack {
+      margin-top: 24px;
+    }
+
+    .option-card {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      padding: 13px 15px;
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      overflow: visible;
+    }
+
+    .card-collect {
+      z-index: 2;
+      background: linear-gradient(145deg, rgba(255, 106, 0, 0.24) 0%, rgba(26, 18, 13, 0.72) 100%);
+      border: 1px solid rgba(255, 165, 102, 0.42);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 4px 20px rgba(255, 106, 0, 0.18);
+    }
+
+    .card-skip {
+      z-index: 1;
+      background: linear-gradient(155deg, rgba(255, 106, 0, 0.14) 0%, rgba(22, 16, 12, 0.68) 100%);
+      border: 1px solid rgba(255, 165, 102, 0.34);
+    }
+
+    /* Dedicated anchor wrapper ONLY around Option 1 button so peeking icons stay glued even when form expands */
+    .opt1-btn-anchor {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+    }
+
+    .peek-layer {
       position: absolute;
-      bottom: 2px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 78%;
-      height: 14px;
-      background: radial-gradient(ellipse, rgba(0, 0, 0, 0.68) 0%, transparent 75%);
-      z-index: 0;
+      inset: 0;
+      z-index: 1;
       pointer-events: none;
     }
 
-    .spawn-item {
+    .peek-item {
       position: absolute;
+      z-index: 1;
       height: auto;
       object-fit: contain;
       pointer-events: none;
       user-select: none;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.68));
-      opacity: 0;
-      --tx: -50%;
-      --ty: -50%;
-      transform: translate(var(--tx), var(--ty));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+      opacity: 0.48;
       will-change: transform, opacity;
-      animation: arcadeLoopIn 4.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      animation: balloonPeekSmooth 4.6s ease-in-out infinite;
     }
 
-    .layer-today { left: 16%; top: 43%; width: 64%; z-index: 1; --pop-x: -18px; --pop-y: -12px; --pop-rot: -8deg; animation-delay: 0.45s; }
-    .layer-special { left: 55%; top: 24%; width: 72%; z-index: 1; --pop-x: 4px; --pop-y: -22px; --pop-rot: -5deg; animation-delay: 0.53s; }
-    .layer-deal { left: 84%; top: 50%; width: 46%; z-index: 1; --pop-x: 20px; --pop-y: 8px; --pop-rot: 8deg; animation-delay: 0.61s; }
-    .layer-matcha { left: 39%; top: 52%; width: 40%; z-index: 2; --pop-x: -18px; --pop-y: 16px; --pop-rot: -8deg; animation-delay: 0.72s; }
-    .layer-kopi { left: 61%; top: 45%; width: 56%; z-index: 2; --pop-x: 18px; --pop-y: 14px; --pop-rot: 7deg; animation-delay: 0.84s; }
-    .layer-pasta { left: 34%; top: 75%; width: 50%; z-index: 3; --pop-x: -22px; --pop-y: 22px; --pop-rot: -9deg; animation-delay: 0.96s; }
-    .layer-snack { left: 68%; top: 76%; width: 51%; z-index: 3; --pop-x: 22px; --pop-y: 22px; --pop-rot: 9deg; animation-delay: 1.08s; }
+    /* Bottom icons (pasta & snack) sit IN FRONT OF Option 2 glass card & button */
+    .peek-pasta,
+    .peek-snack {
+      z-index: 5;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
+    }
 
-    .portal-box {
+    /* Bottom tumbler sits in front of expanded panel text/header below Option 1 button */
+    .peek-tumbler-bottom {
+      z-index: 10;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
+    }
+
+    /* 4 FnB icons: ~95% out at peak, ~50% when tucked */
+    .peek-matcha {
+      left: 9%;
+      top: 0%;
+      width: 64px;
+      --peek-x: -18px;
+      --peek-y: -30px;
+      --peek-rot: -13deg;
+      animation-delay: 0s;
+    }
+
+    .peek-kopi {
+      left: 91%;
+      top: 0%;
+      width: 66px;
+      --peek-x: 18px;
+      --peek-y: -31px;
+      --peek-rot: 13deg;
+      animation-delay: 1.1s;
+    }
+
+    .peek-pasta {
+      left: 11%;
+      top: 100%;
+      width: 62px;
+      --peek-x: -18px;
+      --peek-y: 29px;
+      --peek-rot: -11deg;
+      animation-delay: 2.2s;
+    }
+
+    .peek-snack {
+      left: 89%;
+      top: 100%;
+      width: 64px;
+      --peek-x: 18px;
+      --peek-y: 30px;
+      --peek-rot: 11deg;
+      animation-delay: 3.3s;
+    }
+
+    .peek-tumbler-top {
+      left: 50%;
+      top: 0%;
+      width: 96px;
+      --peek-x: 10px;
+      --peek-y: -42px;
+      --peek-rot: 18deg;
+      --flip-y: 1;
+      animation-delay: 1.65s;
+    }
+
+    .peek-tumbler-bottom {
+      left: 50%;
+      top: 100%;
+      width: 96px;
+      --peek-x: -10px;
+      --peek-y: 42px;
+      --peek-rot: -18deg;
+      --flip-y: -1;
+      animation-delay: 2.75s;
+    }
+
+    @media (max-width: 375px) {
+      .peek-matcha         { width: 54px; --peek-x: -13px; --peek-y: -25px; }
+      .peek-kopi           { width: 56px; --peek-x: 13px; --peek-y: -26px; }
+      .peek-pasta          { width: 52px; --peek-x: -13px; --peek-y: 24px; }
+      .peek-snack          { width: 54px; --peek-x: 13px; --peek-y: 25px; }
+      .peek-tumbler-top    { width: 82px; --peek-x: 8px; --peek-y: -36px; }
+      .peek-tumbler-bottom { width: 82px; --peek-x: -8px; --peek-y: 36px; }
+    }
+
+    /* Modern Split Liquid-Glass Action Buttons */
+    .action-btn {
+      position: relative;
+      z-index: 3;
       width: 100%;
-      max-width: 380px;
-      padding: 15px 15px;
-      border-radius: 20px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(16, 15, 14, 0.54) 100%);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
-    }
-
-    .btn-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-option-1 {
-      width: 100%;
-      padding: 12px 15px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 210, 175, 0.35);
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #ffffff;
+      padding: 13px 14px;
+      border-radius: 16px;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 6px 18px var(--accent-glow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
-      text-align: center;
+      gap: 12px;
+      text-align: left;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Option 1: Rich Warm Amber-Orange Mesh + Glass Specular */
+    .btn-option-1 {
+      border: 1px solid rgba(255, 214, 180, 0.34);
+      background: linear-gradient(125deg, #ff7e0f 0%, #f55900 52%, #c93d00 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 4px 18px rgba(255, 106, 0, 0.36), inset 0 1px 0 rgba(255, 240, 225, 0.38);
+    }
+
+    /* Subtle glass light sweep across primary button */
+    .btn-option-1::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      pointer-events: none;
+      animation: glassShimmer 5.2s ease-in-out infinite;
+    }
+
+    /* Option 2: Richer Amber-Orange Frosted Button (stronger orange fill, keeping glass card unchanged) */
+    .btn-option-2 {
+      border: 1px solid rgba(255, 185, 128, 0.44);
+      background: linear-gradient(125deg, rgba(255, 122, 15, 0.72) 0%, rgba(235, 84, 0, 0.62) 55%, rgba(190, 56, 0, 0.68) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), 0 4px 16px rgba(255, 106, 0, 0.26), inset 0 1px 0 rgba(255, 230, 205, 0.28);
+    }
+
+    .action-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
     }
 
     .btn-option-1:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(255, 100, 0, 0.42);
-    }
-
-    .btn-option-1.is-active {
-      outline: 2px solid #ffd1b3;
-      filter: brightness(1.06);
-    }
-
-    .btn-option-2 {
-      width: 100%;
-      padding: 11px 15px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--cream);
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 6px 24px rgba(255, 110, 0, 0.48), inset 0 1px 0 rgba(255, 240, 225, 0.45);
     }
 
     .btn-option-2:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.42);
+      border-color: rgba(255, 205, 160, 0.62);
+      background: linear-gradient(125deg, rgba(255, 128, 20, 0.82) 0%, rgba(240, 88, 0, 0.74) 55%, rgba(200, 60, 0, 0.78) 100%);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-option-1.is-active {
+      border-color: rgba(255, 232, 212, 0.65);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 175, 115, 0.35);
     }
 
     .btn-option-2.is-active {
-      background: rgba(255, 106, 0, 0.18);
-      border-color: var(--accent);
+      border-color: rgba(255, 224, 196, 0.65);
+      background: linear-gradient(125deg, rgba(255, 128, 20, 0.86) 0%, rgba(240, 88, 0, 0.78) 55%, rgba(200, 60, 0, 0.82) 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(255, 150, 75, 0.35);
+    }
+
+    /* Left Vector Icon Box */
+    .btn-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-option-1 .btn-icon-box {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
       color: #ffffff;
     }
 
-    .cta-kicker {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      opacity: 0.92;
+    .btn-option-2 .btn-icon-box {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+    }
+
+    .btn-icon-box svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btn-copy {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cta-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
     .cta-main {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+    }
+
+    .btn-option-2 .cta-main {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .cta-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #fff6ee;
     }
 
     .cta-sub {
       font-size: 11px;
-      font-weight: 500;
-      line-height: 1.3;
-      opacity: 0.9;
+      font-weight: 400;
+      line-height: 1.35;
+      color: rgba(255, 248, 242, 0.86);
     }
 
+    .btn-option-2 .cta-sub {
+      color: rgba(255, 246, 238, 0.88);
+    }
+
+    /* Right Chevron Indicator */
+    .btn-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+
+    .btn-option-1 .btn-chevron {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .btn-option-2 .btn-chevron {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .action-btn.is-active .btn-chevron {
+      transform: rotate(90deg);
+    }
+
+    .btn-chevron svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Expandable Form Panel */
     .form-panel {
+      position: relative;
+      z-index: 2;
       display: none;
-      margin-top: 13px;
-      padding-top: 13px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      margin-top: 14px;
+      padding: 12px 6px 4px;
+      border-top: 1px solid rgba(255, 175, 115, 0.18);
       text-align: left;
-      animation: panelReveal 0.28s ease-out both;
+      animation: panelReveal 0.26s ease-out both;
+    }
+
+    .card-collect .form-panel {
+      margin-top: 32px;
     }
 
     .form-panel.show {
       display: block;
     }
 
+    .form-panel.is-closing {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
     @keyframes panelReveal {
-      0% { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
+      0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     .panel-title {
-      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
       font-weight: 700;
-      color: #ffb380;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffaa66;
       text-align: center;
       margin-bottom: 10px;
     }
@@ -389,34 +712,45 @@
     }
 
     .field-label {
-      display: block;
-      font-size: 11.5px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--cream);
       margin-bottom: 4px;
     }
 
+    .field-hint {
+      font-size: 9.5px;
+      font-weight: 400;
+      color: rgba(244, 235, 226, 0.62);
+    }
+
     .field-input {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(12, 12, 14, 0.62);
       color: var(--text);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .field-input.code-field {
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
       text-align: center;
     }
 
     .field-input::placeholder {
-      color: rgba(235, 228, 220, 0.5);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: rgba(235, 228, 220, 0.42);
       letter-spacing: normal;
       text-transform: none;
       font-weight: 400;
@@ -424,18 +758,20 @@
 
     .field-input:focus {
       border-color: var(--accent);
+      background: rgba(14, 12, 10, 0.88);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .field-input.input-error {
       border-color: var(--error);
       box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.22);
+      animation: inputShake 0.32s ease;
     }
 
     .error-msg {
       display: none;
       margin-top: 6px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       line-height: 1.35;
       color: #ff9494;
@@ -448,48 +784,45 @@
 
     .btn-submit {
       width: 100%;
-      margin-top: 8px;
-      padding: 11px 16px;
-      border-radius: 50px;
-      border: 1px solid rgba(255, 210, 175, 0.3);
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      margin-top: 9px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 214, 180, 0.34);
+      background: linear-gradient(125deg, #ff7e0f 0%, #f55900 55%, #c93d00 100%);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
+      letter-spacing: 0.1px;
       cursor: pointer;
-      box-shadow: 0 6px 18px var(--accent-glow);
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), 0 4px 16px var(--accent-glow), inset 0 1px 0 rgba(255, 240, 225, 0.34);
+      transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      filter: brightness(1.06);
     }
 
     .btn-submit:active:not(:disabled) {
-      transform: scale(0.98);
+      transform: scale(0.985);
     }
 
     button:disabled {
-      opacity: 0.65;
+      opacity: 0.72;
       cursor: not-allowed;
-    }
-
-    .micro-note {
-      margin-top: 10px;
-      font-size: 11px;
-      line-height: 1.4;
-      color: var(--cream);
-      opacity: 0.88;
     }
 
     .footer-brand {
       padding-top: 8px;
       padding-bottom: 4px;
-      font-size: 12px;
-      color: var(--muted);
-      text-shadow: none;
+      font-size: 11.5px;
+      color: #e6ddd4;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       opacity: 0;
-      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
     }
 
     .footer-brand svg {
@@ -500,9 +833,9 @@
     }
 
     .footer-brand span em {
-      color: var(--accent);
+      color: #ff9436;
       font-style: normal;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     #dustCanvas {
@@ -517,6 +850,7 @@
 </head>
 <body>
   <div id="scene">
+    <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
     <div class="content" id="contentBlock">
       <div class="top-brand">
         <div class="brand-logo">
@@ -530,106 +864,150 @@
         <div class="middle-status">
           <h1 class="welcome-heading">Welcome to AADK!</h1>
           <p class="vibe-line">"Enjoy Your Internet and Coffee in Good Vibes"</p>
-          <div class="location-label">AADK JEMURSARI</div>
+          <div class="location-pill">
+            <span class="location-dot"></span>
+            <span>AADK JEMURSARI</span>
+          </div>
         </div>
 
-        <div id="promoStage" class="product-stage" aria-label="Today's Special Offers">
-          <img src="deal-today.png" alt="Today's" class="spawn-item layer-today" />
-          <img src="deal-special.png" alt="Special" class="spawn-item layer-special" />
-          <img src="deal-word.png" alt="Offers" class="spawn-item layer-deal" />
-          <img src="item-matcha.png" alt="Iced Matcha" class="spawn-item layer-matcha" />
-          <img src="item-kopi.png" alt="Iced Coffee" class="spawn-item layer-kopi" />
-          <img src="item-pasta.png" alt="AADK Pasta" class="spawn-item layer-pasta" />
-          <img src="item-snack.png" alt="AADK Crispy Bites" class="spawn-item layer-snack" />
-        </div>
+        <div class="cards-stack">
+          <!-- Card Opsi 1: Liquid Glass + Primary Warm Orange Mesh -->
+          <div class="option-card card-collect">
+            <div class="opt1-btn-anchor">
+              <div class="peek-layer" aria-hidden="true">
+                <img src="item-matcha.png" alt="" class="peek-item peek-matcha" />
+                <img src="item-tumbler-black.png" alt="" class="peek-item peek-tumbler-top" />
+                <img src="item-kopi.png" alt="" class="peek-item peek-kopi" />
+                <img src="item-pasta.png" alt="" class="peek-item peek-pasta" />
+                <img src="item-tumbler-purple.png" alt="" class="peek-item peek-tumbler-bottom" />
+                <img src="item-snack.png" alt="" class="peek-item peek-snack" />
+              </div>
 
-        <div id="portalBox" class="portal-box">
-          <div class="btn-stack">
-            <button id="btnOptCollect" class="btn-option-1" type="button">
-              <span class="cta-kicker">Collect Points Reward</span>
-              <span class="cta-main">&#9749; Kumpulin Point, Yuk!</span>
-              <span class="cta-sub">Lanjut Santai Internetan &amp; Nikmati AADK Kopi.</span>
-            </button>
+              <button id="btnOptCollect" class="action-btn btn-option-1" type="button">
+                <span class="btn-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
+                    <rect x="2" y="7" width="20" height="5" rx="1.5"/>
+                    <path d="M12 22V7"/>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                  </svg>
+                </span>
+                <span class="btn-copy">
+                  <span class="cta-title-row">
+                    <span class="cta-main">Collect Points Reward</span>
+                    <span class="cta-badge">+POIN</span>
+                  </span>
+                  <span class="cta-sub">Kumpulin poin tiap transaksi &amp; tukar gratis minuman AADK.</span>
+                </span>
+                <span class="btn-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
 
-            <button id="btnOptSkip" class="btn-option-2" type="button">
-              <span class="cta-kicker">Skip Points Reward</span>
-              <span class="cta-main">&#9749; Lewati Point</span>
-              <span class="cta-sub">Lanjut Santai Internetan &amp; Nikmati AADK Kopi.</span>
-            </button>
+            <div id="panelCollect" class="form-panel">
+              <div class="panel-title">Collect Points Reward &mdash; AADK Kopi</div>
+
+              <div class="field-group">
+                <label for="namaInput" class="field-label">Nama</label>
+                <input
+                  id="namaInput"
+                  class="field-input"
+                  type="text"
+                  placeholder="Nama lengkap / panggilan"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="waInput" class="field-label">No. Telp / WhatsApp</label>
+                <input
+                  id="waInput"
+                  class="field-input"
+                  type="tel"
+                  inputmode="tel"
+                  placeholder="Contoh: 081234567890"
+                  autocomplete="tel"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="codeCollectInput" class="field-label">
+                  <span>Kode Struk</span>
+                  <span class="field-hint">Tertera di bagian bawah struk</span>
+                </label>
+                <input
+                  id="codeCollectInput"
+                  class="field-input code-field"
+                  type="text"
+                  placeholder="Contoh : AADK99"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                />
+              </div>
+
+              <div id="errorCollect" class="error-msg"></div>
+
+              <button id="btnSubmitCollect" class="btn-submit" type="button">
+                Simpan Point &amp; Hubungkan Wi-Fi
+              </button>
+            </div>
           </div>
 
-          <!-- Opsi 1: Nama, No Telp/WhatsApp, Kode Struk -->
-          <div id="panelCollect" class="form-panel">
-            <div class="panel-title">Collect Points Reward — AADK Kopi</div>
-
-            <div class="field-group">
-              <label for="namaInput" class="field-label">Nama</label>
-              <input
-                id="namaInput"
-                class="field-input"
-                type="text"
-                placeholder="Nama lengkap / panggilan"
-                autocomplete="name"
-              />
-            </div>
-
-            <div class="field-group">
-              <label for="waInput" class="field-label">No. Telp / WhatsApp</label>
-              <input
-                id="waInput"
-                class="field-input"
-                type="tel"
-                inputmode="tel"
-                placeholder="Contoh: 081234567890"
-                autocomplete="tel"
-              />
-            </div>
-
-            <div class="field-group">
-              <label for="codeCollectInput" class="field-label">Kode Struk</label>
-              <input
-                id="codeCollectInput"
-                class="field-input code-field"
-                type="text"
-                placeholder="Contoh : AADK99"
-                autocomplete="off"
-                autocapitalize="characters"
-                spellcheck="false"
-              />
-            </div>
-
-            <div id="errorCollect" class="error-msg"></div>
-
-            <button id="btnSubmitCollect" class="btn-submit" type="button">
-              Simpan Point &amp; Hubungkan Wi-Fi
+          <!-- Card Opsi 2: Smoked Orange Liquid Glass + Orange Title -->
+          <div class="option-card card-skip">
+            <button id="btnOptSkip" class="action-btn btn-option-2" type="button">
+              <span class="btn-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <circle cx="12" cy="20" r="1"/>
+                </svg>
+              </span>
+              <span class="btn-copy">
+                <span class="cta-title-row">
+                  <span class="cta-main">Skip Points Reward</span>
+                </span>
+                <span class="cta-sub">Langsung pakai kode struk tanpa kumpulin poin.</span>
+              </span>
+              <span class="btn-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </span>
             </button>
-          </div>
 
-          <!-- Opsi 2: Kode Struk Saja -->
-          <div id="panelSkip" class="form-panel">
-            <div class="panel-title">Skip Points Reward — Langsung Ngopi</div>
+            <div id="panelSkip" class="form-panel">
+              <div class="panel-title">Skip Points Reward &mdash; Langsung Ngopi</div>
 
-            <div class="field-group">
-              <label for="codeSkipInput" class="field-label">Kode Struk</label>
-              <input
-                id="codeSkipInput"
-                class="field-input code-field"
-                type="text"
-                placeholder="Contoh : AADK99"
-                autocomplete="off"
-                autocapitalize="characters"
-                spellcheck="false"
-              />
+              <div class="field-group">
+                <label for="codeSkipInput" class="field-label">
+                  <span>Kode Struk</span>
+                  <span class="field-hint">Tertera di bagian bawah struk</span>
+                </label>
+                <input
+                  id="codeSkipInput"
+                  class="field-input code-field"
+                  type="text"
+                  placeholder="Contoh : AADK99"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                />
+              </div>
+
+              <div id="errorSkip" class="error-msg"></div>
+
+              <button id="btnSubmitSkip" class="btn-submit" type="button">
+                Hubungkan Wi-Fi &amp; Lanjut Ngopi
+              </button>
             </div>
-
-            <div id="errorSkip" class="error-msg"></div>
-
-            <button id="btnSubmitSkip" class="btn-submit" type="button">
-              Hubungkan Wi-Fi &amp; Lanjut Ngopi
-            </button>
           </div>
-
-          <p class="micro-note">1 kode struk berlaku 24 jam &bull; maksimal 15 perangkat</p>
         </div>
       </div>
 
@@ -671,23 +1049,63 @@
     const btnSubmitSkip = document.getElementById("btnSubmitSkip");
 
     const scene = document.getElementById("scene");
+    const bgLayer = document.getElementById("bgLayer");
     const contentBlock = document.getElementById("contentBlock");
     const canvas = document.getElementById("dustCanvas");
     const ctx = canvas.getContext("2d");
 
+    let closePanelTimer = null;
+
+    function hidePanelSmooth(panelEl) {
+      if (!panelEl.classList.contains("show")) return;
+      panelEl.classList.add("is-closing");
+      clearTimeout(closePanelTimer);
+      closePanelTimer = setTimeout(function () {
+        panelEl.classList.remove("show");
+        panelEl.classList.remove("is-closing");
+      }, 220);
+    }
+
+    function collapseAllModes() {
+      btnOptCollect.classList.remove("is-active");
+      btnOptSkip.classList.remove("is-active");
+      hidePanelSmooth(panelCollect);
+      hidePanelSmooth(panelSkip);
+      contentBlock.classList.remove("is-expanded");
+      clearErrors();
+    }
+
     function setActiveMode(mode) {
+      const isAlreadyOpen =
+        (mode === "collect" && btnOptCollect.classList.contains("is-active")) ||
+        (mode === "skip" && btnOptSkip.classList.contains("is-active"));
+
+      if (isAlreadyOpen) {
+        collapseAllModes();
+        return;
+      }
+
+      clearTimeout(closePanelTimer);
+      panelCollect.classList.remove("is-closing");
+      panelSkip.classList.remove("is-closing");
+      contentBlock.classList.add("is-expanded");
+
       if (mode === "collect") {
         btnOptCollect.classList.add("is-active");
         btnOptSkip.classList.remove("is-active");
         panelCollect.classList.add("show");
         panelSkip.classList.remove("show");
-        setTimeout(function () { namaInput.focus(); }, 60);
+        setTimeout(function () {
+          try { namaInput.focus({ preventScroll: true }); } catch (e) { namaInput.focus(); }
+        }, 180);
       } else {
         btnOptSkip.classList.add("is-active");
         btnOptCollect.classList.remove("is-active");
         panelSkip.classList.add("show");
         panelCollect.classList.remove("show");
-        setTimeout(function () { codeSkipInput.focus(); }, 60);
+        setTimeout(function () {
+          try { codeSkipInput.focus({ preventScroll: true }); } catch (e) { codeSkipInput.focus(); }
+        }, 140);
       }
     }
 
@@ -730,6 +1148,8 @@
     }
 
     function showFieldError(inputEl, errEl, message) {
+      inputEl.classList.remove("input-error");
+      void inputEl.offsetWidth;
       inputEl.classList.add("input-error");
       errEl.textContent = message;
       errEl.classList.add("show");
@@ -885,6 +1305,7 @@
       btnOptCollect.disabled = true;
       btnOptSkip.disabled = true;
       btnSubmitCollect.disabled = true;
+      btnSubmitCollect.textContent = "Menghubungkan Wi-Fi...";
 
       await Promise.all([
         sendToGoogleSheet({
@@ -915,6 +1336,7 @@
       btnOptCollect.disabled = true;
       btnOptSkip.disabled = true;
       btnSubmitSkip.disabled = true;
+      btnSubmitSkip.textContent = "Menghubungkan Wi-Fi...";
 
       await Promise.all([
         sendToGoogleSheet({
